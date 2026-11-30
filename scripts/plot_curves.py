@@ -1,0 +1,101 @@
+"""Curvas de aprendizaje (media ± desvío entre semillas) desde los logs de TensorBoard.
+
+Uso: python scripts/plot_curves.py runs --out figs
+Genera figs/curvas.png (éxito, % revisitadas, pasos en exitosos, tasa de escritura)
+y figs/entropia_bit.png (entropía de la cabeza del bit por corrida de A3).
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+from collections import defaultdict
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
+
+METRICS = [("tp/success", "Tasa de éxito"), ("tp/revisit_frac", "% celdas revisitadas"),
+           ("tp/steps_success", "Pasos (episodios exitosos)"), ("tp/write_rate", "Tasa de escritura")]
+COLORS = {"A0_goal": "#7f7f7f", "A1_goal": "#1f77b4", "A2_goal": "#2ca02c",
+          "A3_goal": "#d62728", "A3_none": "#ff7f0e"}
+LABELS = {"A0_goal": "A0 sin memoria", "A1_goal": "A1 LSTM", "A2_goal": "A2 marca fija",
+          "A3_goal": "A3 marca aprendida", "A3_none": "A3 sin shaping"}
+
+
+def load(run_dir: Path) -> dict:
+    files = glob.glob(str(run_dir / "tb" / "**" / "events.out.tfevents.*"), recursive=True)
+    ea = EventAccumulator(files[0], size_guidance={"scalars": 0})
+    ea.Reload()
+    return {t: (np.array([e.step for e in ea.Scalars(t)]), np.array([e.value for e in ea.Scalars(t)]))
+            for t in ea.Tags()["scalars"]}
+
+
+def smooth(y, k=10):
+    if len(y) < k:
+        return y
+    return np.convolve(y, np.ones(k) / k, mode="valid")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("runs", type=Path)
+    ap.add_argument("--out", type=Path, default=Path("figs"))
+    args = ap.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+
+    groups = defaultdict(list)
+    for d in sorted(args.runs.iterdir()):
+        if (d / "tb").exists():
+            groups[d.name.rsplit("_s", 1)[0]].append((d.name, load(d)))
+
+    grid = np.linspace(0, 2e6, 200)
+    fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+    for ax, (tag, title) in zip(axes.flat, METRICS):
+        for exp, runs in groups.items():
+            if tag == "tp/write_rate" and not exp.startswith(("A2", "A3")):
+                continue
+            ys = []
+            for _, s in runs:
+                if tag not in s:
+                    continue
+                x, y = s[tag]
+                y = smooth(y)
+                x = x[len(x) - len(y):]
+                ys.append(np.interp(grid, x, y, left=np.nan, right=np.nan))
+            if not ys:
+                continue
+            ys = np.array(ys)
+            m, sd = np.nanmean(ys, 0), np.nanstd(ys, 0)
+            c = COLORS.get(exp)
+            ax.plot(grid, m, color=c, label=f"{LABELS.get(exp, exp)} (n={len(ys)})")
+            ax.fill_between(grid, m - sd, m + sd, color=c, alpha=0.15)
+        ax.set_title(title)
+        ax.set_xlabel("pasos de entrenamiento")
+        ax.grid(alpha=0.3)
+    axes[0, 0].axhline(0.37, ls="--", c="k", lw=0.8, label="agente aleatorio (~37 %)")
+    axes[0, 0].legend(fontsize=8)
+    fig.suptitle("Curvas de aprendizaje — media ± desvío entre semillas (suavizado 10 rollouts)")
+    fig.tight_layout()
+    fig.savefig(args.out / "curvas.png", dpi=130)
+
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    for exp in ("A3_goal", "A3_none"):
+        for i, (name, s) in enumerate(groups.get(exp, [])):
+            if "tp/entropy_bit" in s:
+                x, y = s["tp/entropy_bit"]
+                ax.plot(x, y, color=COLORS[exp], alpha=0.5 + 0.2 * i, label=name)
+    ax.axhline(np.log(2), ls="--", c="k", lw=0.8, label="máximo (ln 2)")
+    ax.set_title("Entropía de la cabeza del bit (A3)")
+    ax.set_xlabel("pasos de entrenamiento")
+    ax.grid(alpha=0.3)
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(args.out / "entropia_bit.png", dpi=130)
+    print(f"Listo: {args.out}/curvas.png, {args.out}/entropia_bit.png")
+
+
+if __name__ == "__main__":
+    main()
