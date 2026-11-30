@@ -4,10 +4,37 @@ Agente con cámara frontal en un laberinto 3D (MiniWorld `MazeS3Fast`) que, adem
 escribe marcas en el piso. Comparamos cuatro agentes: sin memoria (A0), LSTM (A1),
 marca fija (A2) y marca aprendida (A3). Consigna y alcance: [docs/consigna_tp_final.pdf](docs/consigna_tp_final.pdf).
 
-## Estado del trabajo (17/11)
+## Estado del trabajo (29/11)
 
-Hecho y probado localmente (issues [#2](../../issues/2), [#3](../../issues/3), [#4](../../issues/4),
-[#6](../../issues/6), [#10](../../issues/10)). Pendiente: correr los entrenamientos completos en la VM.
+- Ambiente, entrenamiento y evaluación (issues [#2](../../issues/2), [#3](../../issues/3), [#4](../../issues/4),
+  [#6](../../issues/6), [#10](../../issues/10)).
+- **Entrenamientos completos** en Google Cloud el 28/11 (issues [#5](../../issues/5), [#7](../../issues/7),
+  [#8](../../issues/8), [#9](../../issues/9)): A0–A3 × 3 semillas + A3 sin shaping × 3, ya evaluados
+  (normal + test causal). Resultados en [docs/resultados.md](docs/resultados.md) y [figs/](figs/);
+  cómo se corrió en [scripts/gcp/](scripts/gcp/).
+- **Cambios respecto de `configs/base.yaml`** (por tiempo): 2M pasos en vez de 5M y 8 envs en vez de 16
+  (rollout de 2048 transiciones por update). Igual para los 4 agentes; quedan en el `run.yaml` de cada corrida.
+- **Plan B descartado**: MiniWorld headless (xvfb) en una c2d-highcpu-32 da ~430–500 pasos/s por corrida
+  con 4 en paralelo (A1: ~120–160), suficiente para todo en ~8 h.
+
+### Resultados principales (media ± desvío entre semillas, 100 laberintos no vistos)
+
+| Agente | Éxito | Pasos (exitosos) | % revisitadas | Tasa de escritura |
+|---|---|---|---|---|
+| A0 sin memoria | 0,957 ± 0,009 | 36,9 ± 3,0 | 0,138 ± 0,002 | — |
+| A1 LSTM | 1,000 ± 0,000 | 25,9 ± 1,3 | 0,049 ± 0,003 | — |
+| A2 marca fija | 0,963 ± 0,026 | 36,2 ± 3,6 | 0,114 ± 0,009 | — |
+| A3 marca aprendida | 0,977 ± 0,012 | 36,2 ± 5,2 | 0,125 ± 0,022 | 0,252 ± 0,166 |
+| A3 sin shaping | 0,990 ± 0,000 | 28,0 ± 1,7 | 0,079 ± 0,004 | 0,003 ± 0,002 |
+
+- Con 2M pasos la tarea queda cerca del techo (aleatorio: ~37 %); las diferencias están en pasos y % revisitadas.
+- Test causal: ocultar las marcas empeora a A2 (éxito 0,907, revisitadas 0,185) pero no a A3 (0,977):
+  A3 escribe pero no usa lo que escribe. Con marcas aleatorias empeoran ambos.
+- Ablación: sin shaping, A3 es mejor y deja de escribir (la entropía del bit colapsa ~1M pasos,
+  [figs/entropia_bit.png](figs/entropia_bit.png)): candidato a caso de diagnóstico ([#13](../../issues/13)).
+
+Pendiente: análisis de marcas ([#12](../../issues/12)), caso de diagnóstico ([#13](../../issues/13)),
+informe ([#14](../../issues/14)).
 
 ### Qué hay en el repo
 
@@ -22,6 +49,9 @@ Hecho y probado localmente (issues [#2](../../issues/2), [#3](../../issues/3), [
 | [evaluate.py](evaluate.py) | Evaluación, test causal de las marcas, mapas de marcas, CSV por paso |
 | [scripts/run_all.sh](scripts/run_all.sh) | Entrena y evalúa todo (agentes × semillas) en paralelo; usa xvfb en Linux |
 | [scripts/summarize.py](scripts/summarize.py) | Tabla final: media ± desvío entre semillas por agente y tipo de evaluación |
+| [scripts/plot_curves.py](scripts/plot_curves.py) | Curvas de aprendizaje y entropía del bit desde TensorBoard → `figs/` |
+| [scripts/gcp/](scripts/gcp/) | Startup scripts de benchmark y entrenamiento en Google Cloud (sin SSH) |
+| [docs/resultados.md](docs/resultados.md) | Tabla completa de resultados (normal + test causal) y tiempos |
 | [tests/test_env.py](tests/test_env.py) | 11 tests del ambiente |
 
 ### Decisiones de diseño (y por qué)
