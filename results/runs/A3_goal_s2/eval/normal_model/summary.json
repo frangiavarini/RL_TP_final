@@ -1,0 +1,33 @@
+{
+  "agent": "A3",
+  "seed": 2,
+  "mark_view": "normal",
+  "model": "model.zip",
+  "deterministic": false,
+  "env_overrides": [],
+  "success": {
+    "mean": 0.96,
+    "sem": 0.019694638556693237,
+    "n": 100
+  },
+  "steps_success": {
+    "mean": 33.666666666666664,
+    "sem": 4.163533910019594,
+    "n": 96
+  },
+  "revisit_frac": {
+    "mean": 0.11583272011449075,
+    "sem": 0.020661424033257724,
+    "n": 100
+  },
+  "write_rate": {
+    "mean": 0.08576556872395029,
+    "sem": 0.008487791425860413,
+    "n": 100
+  },
+  "return_base": {
+    "mean": 0.9384533333333333,
+    "sem": 0.019436053323632917,
+    "n": 100
+  }
+}

@@ -1,0 +1,52 @@
+agent: A1
+agent_desc: recurrente (LSTM)
+seed: 0
+recurrent: true
+commit: unknown
+argv:
+- train.py
+- --agent
+- A1
+- --seed
+- '0'
+- --set
+- total_timesteps=2e6
+- --set
+- n_envs=8
+started: '2026-11-25 19:22:45'
+env_kwargs:
+  num_rows: 3
+  num_cols: 3
+  max_steps: 300
+  n_bits: 1
+  obs_marks_vector: true
+  shaping: goal
+  shaping_coef: 1.0
+  mark_mode: none
+  gamma: 0.99
+config:
+  total_timesteps: 2000000
+  n_envs: 8
+  checkpoint_every: 500000
+  env:
+    num_rows: 3
+    num_cols: 3
+    max_steps: 300
+    n_bits: 1
+    obs_marks_vector: true
+    shaping: goal
+    shaping_coef: 1.0
+  ppo:
+    learning_rate: 0.00025
+    n_steps: 256
+    batch_size: 1024
+    n_epochs: 4
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.2
+    ent_coef: 0.01
+    vf_coef: 0.5
+    max_grad_norm: 0.5
+  recurrent:
+    lstm_hidden_size: 256
+    n_lstm_layers: 1

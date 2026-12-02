@@ -1,0 +1,33 @@
+{
+  "agent": "A0",
+  "seed": 2,
+  "mark_view": "normal",
+  "model": "model.zip",
+  "deterministic": false,
+  "env_overrides": [],
+  "success": {
+    "mean": 0.99,
+    "sem": 0.009999999999999998,
+    "n": 100
+  },
+  "steps_success": {
+    "mean": 32.62626262626262,
+    "sem": 4.459547808705433,
+    "n": 99
+  },
+  "revisit_frac": {
+    "mean": 0.08890308864228738,
+    "sem": 0.01798407913600298,
+    "n": 100
+  },
+  "write_rate": {
+    "mean": 0.0,
+    "sem": 0.0,
+    "n": 100
+  },
+  "return_base": {
+    "mean": 0.9684666666666668,
+    "sem": 0.010215639074769056,
+    "n": 100
+  }
+}

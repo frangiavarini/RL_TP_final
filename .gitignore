@@ -5,3 +5,7 @@ __pycache__/
 runs/
 logs/
 results.md
+vm_checkpoints/
+# Réplica del 26/11: tabla y evaluaciones por corrida (sin modelos)
+!results/results.md
+!results/runs/
