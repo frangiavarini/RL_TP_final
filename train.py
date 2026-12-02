@@ -134,7 +134,7 @@ def main():
     ap.add_argument("--name", default=None)
     ap.add_argument("--device", default="auto")
     ap.add_argument("--resume-finished", action="store_true",
-                    help="reentrenar aunque ya exista model.zip")
+                    help="reentrenar desde cero aunque ya exista model.zip")
     args = ap.parse_args()
 
     cfg = apply_overrides(yaml.safe_load(open(args.config)), args.set)
@@ -168,7 +168,7 @@ def main():
         print(f"Ya terminado: {run_dir}/model.zip (usar --resume-finished para reentrenar)")
         venv.close()
         return
-    if ckpts:
+    if ckpts and not args.resume_finished:
         print(f"Reanudando desde {ckpts[-1]}")
         model = Algo.load(ckpts[-1], env=venv, device=args.device,
                           tensorboard_log=str(run_dir / "tb"))
@@ -185,9 +185,9 @@ def main():
                 tb_log_name="run", reset_num_timesteps=reset)
     model.save(run_dir / "model.zip")
     dt = time.time() - t0
-    json.dump(dict(seconds=dt, fps=cfg["total_timesteps"] / dt),
+    json.dump(dict(seconds=dt, fps=max(remaining, 0) / dt),
               open(run_dir / "train_time.json", "w"), indent=2)
-    print(f"Listo: {run_dir} ({dt / 60:.1f} min, {cfg['total_timesteps'] / dt:.0f} fps)")
+    print(f"Listo: {run_dir} ({dt / 60:.1f} min, {max(remaining, 0) / dt:.0f} fps)")
     venv.close()
 
 
