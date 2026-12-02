@@ -14,6 +14,8 @@ marca fija (A2) y marca aprendida (A3). Consigna y alcance: [docs/consigna_tp_fi
   cómo se corrió en [scripts/gcp/](scripts/gcp/).
 - **Cambios respecto de `configs/base.yaml`** (por tiempo): 2M pasos en vez de 5M y 8 envs en vez de 16
   (rollout de 2048 transiciones por update). Igual para los 4 agentes; quedan en el `run.yaml` de cada corrida.
+- **Réplica independiente** (25–26/11, misma config y semillas, sin la ablación): mismas conclusiones
+  cualitativas; ver [docs/resultados.md](docs/resultados.md#réplica-independiente-252611) y [results/](results/).
 - **Plan B descartado**: MiniWorld headless (xvfb) en una c2d-highcpu-32 da ~430–500 pasos/s por corrida
   con 4 en paralelo (A1: ~120–160), suficiente para todo en ~8 h.
 
@@ -52,6 +54,7 @@ informe ([#14](../../issues/14)).
 | [scripts/plot_curves.py](scripts/plot_curves.py) | Curvas de aprendizaje y entropía del bit desde TensorBoard → `figs/` |
 | [scripts/gcp/](scripts/gcp/) | Startup scripts de benchmark y entrenamiento en Google Cloud (sin SSH) |
 | [docs/resultados.md](docs/resultados.md) | Tabla completa de resultados (normal + test causal) y tiempos |
+| [results/](results/) | Réplica del 26/11: tabla y evaluación por corrida (episodios, resúmenes, mapas) |
 | [tests/test_env.py](tests/test_env.py) | 11 tests del ambiente |
 
 ### Decisiones de diseño (y por qué)
@@ -141,6 +144,9 @@ tensorboard --logdir runs
 Cada corrida queda en `runs/<agente>_<shaping>_s<seed>/` con `run.yaml` (config completa +
 commit), TensorBoard (`tp/success`, `tp/revisit_frac`, `tp/write_rate`, `tp/entropy_move`,
 `tp/entropy_bit`, ...), checkpoints y `model.zip`.
+
+Si la corrida se corta (p. ej. una VM spot que se apaga), volver a lanzar el mismo comando la retoma
+desde el último checkpoint. Si ya existe `model.zip`, no hace nada; `--resume-finished` reentrena desde cero.
 
 ## Evaluar
 
