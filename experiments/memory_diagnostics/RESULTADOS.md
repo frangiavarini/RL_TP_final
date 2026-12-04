@@ -3,6 +3,19 @@
 Actualizado el 04/12/2026. Rama `codex/diagnostico-memoria`.
 Este documento complementa `docs/resultados.md`; no reemplaza las corridas del grupo.
 
+**Estado al cerrar la sesión (04/12, 08:28 Argentina):** piloto y ocho controles completos.
+Las dos corridas largas siguen en curso (~575k/2M pasos cada una); sus resultados
+finales no forman parte de este PR. La VM se apaga al terminar o fallar y tiene un
+límite externo de dos horas desde el arranque de las 08:01, aproximadamente las 10:01.
+No hace falta mantener este chat abierto. No reiniciar la VM para consultar resultados.
+Para retomarlas, descargar el prefijo
+`gs://rl-memoria-td-20261202-artifacts/followup/bit_entropy` a
+`runs/memory_diagnostics/bit_entropy_cloud`, comprobar `status.json` (dos trabajos
+con `ok: true`) y ejecutar los módulos `audit_results`, `summarize_suite`, `compare`
+y `plot_training` como con el piloto. Consultar que `rl-memory-pilot`, zona
+`us-central1-a`, proyecto `rl-memoria-td-20261202`, esté `TERMINATED`; si no lo está
+después del límite, detenerla. Conservar el bucket y los modelos.
+
 ## La pregunta que conviene defender
 
 **¿Cuándo aporta información útil la memoria escrita en el ambiente, y cómo distinguimos
