@@ -2,6 +2,7 @@
 import pytest
 from experiments.memory_diagnostics.analyze import write_context
 from experiments.memory_diagnostics.suite import train_jobs
+from experiments.memory_diagnostics.compare import paired
 
 
 def test_episode_mean_does_not_overweight_long_episodes():
@@ -19,3 +20,17 @@ def test_pilot_is_bounded_and_entropy_has_a_matched_control(tmp_path):
     assert "camera_A3_goal_bit1_s0" in by_name
     assert "camera_A3_goal_bit3_s0" in by_name
     assert len({j["commands"][0][j["commands"][0].index("--out")+1] for j in jobs}) == 15
+
+
+def test_pairing_matches_seed_not_row_order(tmp_path):
+    header = "seed,action_seed,success,steps,revisit_frac,return_base\n"
+    a, b = tmp_path / "a.csv", tmp_path / "b.csv"
+    a.write_text(header + "1,11,1,10,0.1,1\n2,12,0,300,0.5,0\n")
+    b.write_text(header + "2,12,1,40,0.2,1\n1,11,1,12,0.1,1\n")
+    result = paired(a, b)
+    assert result["success_gained"] == 1
+    assert result["success_lost"] == 0
+    assert result["steps"]["mean_delta"] == -129
+    b.write_text(header + "3,13,1,40,0.2,1\n1,11,1,12,0.1,1\n")
+    with pytest.raises(ValueError):
+        paired(a, b)

@@ -166,6 +166,11 @@ interpretó una coma de `--metadata` como separación de argumentos y contaminó
 nombre del bucket. En PowerShell, pasar el argumento completo entre comillas:
 `'--metadata=artifact-bucket=gs://BUCKET,source-commit=COMMIT'`.
 El startup ahora valida ese campo y sube también el log de tests cuando fallan.
+El siguiente intento detectó una dependencia de compilación ausente en el índice
+exclusivo de PyTorch. Se corrigió usando PyPI para dependencias y fijando
+`torch==2.9.1+cpu` con el índice adicional oficial de PyTorch.
+La copia del commit `7284a11` pasó **22 tests en Linux en 9.17 s** antes de iniciar
+el piloto. Estos incidentes son preparación de infraestructura, no corridas de RL.
 
 Windows local: `.venv/Scripts/python.exe`; Linux sin pantalla: anteponer `xvfb-run -a`.
 La carpeta `runs/` está ignorada; los resultados de análisis pequeños se versionan por separado.
@@ -173,5 +178,12 @@ La carpeta `runs/` está ignorada; los resultados de análisis pequeños se vers
 Para resumir una descarga del piloto:
 
 ```bash
-python -m experiments.memory_diagnostics.summarize_suite runs/memory_diagnostics/pilot_cloud --out results/memory_diagnostics/pilot_2026_12_02
+python -m experiments.memory_diagnostics.summarize_suite runs/memory_diagnostics/pilot_cloud --out results/memory_diagnostics/pilot_2026_12_03
+python -m experiments.memory_diagnostics.compare runs/memory_diagnostics/pilot_cloud --out results/memory_diagnostics/pilot_2026_12_03
 ```
+
+`compare` contrasta A3 contra A2, entropía del bit 3 contra 1, sin shaping contra goal,
+y cada intervención contra observaciones normales. Pareo por semilla del laberinto
+y del muestreo de acciones, no por orden de filas. Sus intervalos bootstrap expresan
+incertidumbre sobre laberintos para políticas fijas: NO reemplazan las tres semillas
+de entrenamiento ni corrigen las múltiples comparaciones exploratorias del piloto.
