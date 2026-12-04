@@ -1,6 +1,7 @@
 # Diagnóstico de memoria externa
 
 Trabajo aislado en `codex/diagnostico-memoria`, iniciado el 02/12/2026.
+Para la interpretación y prioridades, leer [RESULTADOS.md](RESULTADOS.md).
 Agrega archivos en este directorio, tests, una fixture de limpieza y resultados propios.
 No modifica `marcas/`, `train.py`, `evaluate.py`, configuraciones ni scripts de GCP del grupo.
 Esto reduce conflictos de merge con cambios todavía locales de Anita.
@@ -102,6 +103,11 @@ porque MiniWorld tiene giros y movimiento relativo. La grilla 2D podría tener o
 contrato. La comparación entre sensores cambia entradas y encoder, por lo que no es
 una ablación pura de memoria. La comparación A0/A1/A2/A3 dentro de cada contrato sí
 mantiene sensores, presupuesto y recompensa. No hay posición del objetivo en la observación.
+
+Atención: A2 con `pose_marks` siempre observa 1 en la celda actual, porque se marca
+antes de observar. Es una condición degenerada sin lectura informativa del historial,
+no una memoria externa funcional. A2 necesita vecinos o una semántica distinta de
+lectura/actualización para distinguir una primera visita de una revisita.
 
 ## Evaluaciones de mecanismo y generalización
 

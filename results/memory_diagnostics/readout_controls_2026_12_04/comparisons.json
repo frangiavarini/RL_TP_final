@@ -1,0 +1,298 @@
+[
+  {
+    "model": "camera_A2_goal_bit1_s0",
+    "size": 3,
+    "contrast": "current_only_minus_normal",
+    "n": 50,
+    "delta_direction": "right_minus_left",
+    "success_gained": 2,
+    "success_lost": 0,
+    "success": {
+      "mean_delta": 0.04,
+      "paired_bootstrap_95": [
+        0.0,
+        0.1
+      ]
+    },
+    "steps": {
+      "mean_delta": -4.16,
+      "paired_bootstrap_95": [
+        -13.561,
+        3.380499999999997
+      ]
+    },
+    "revisit_frac": {
+      "mean_delta": -0.01655020650931968,
+      "paired_bootstrap_95": [
+        -0.042026528269355386,
+        0.005094328074207343
+      ]
+    },
+    "return_base": {
+      "mean_delta": 0.03477333333333333,
+      "paired_bootstrap_95": [
+        -0.001066666666666667,
+        0.08609599999999996
+      ]
+    }
+  },
+  {
+    "model": "camera_A2_goal_bit1_s0",
+    "size": 4,
+    "contrast": "current_only_minus_normal",
+    "n": 50,
+    "delta_direction": "right_minus_left",
+    "success_gained": 1,
+    "success_lost": 3,
+    "success": {
+      "mean_delta": -0.04,
+      "paired_bootstrap_95": [
+        -0.12,
+        0.04
+      ]
+    },
+    "steps": {
+      "mean_delta": -1.0,
+      "paired_bootstrap_95": [
+        -8.800500000000001,
+        6.880499999999997
+      ]
+    },
+    "revisit_frac": {
+      "mean_delta": -0.01383493443405406,
+      "paired_bootstrap_95": [
+        -0.037490194668724976,
+        0.008820179842549222
+      ]
+    },
+    "return_base": {
+      "mean_delta": -0.03133333333333334,
+      "paired_bootstrap_95": [
+        -0.10026033333333334,
+        0.03470866666666665
+      ]
+    }
+  },
+  {
+    "model": "camera_A2_none_bit1_s0",
+    "size": 3,
+    "contrast": "current_only_minus_normal",
+    "n": 50,
+    "delta_direction": "right_minus_left",
+    "success_gained": 3,
+    "success_lost": 6,
+    "success": {
+      "mean_delta": -0.06,
+      "paired_bootstrap_95": [
+        -0.18,
+        0.06
+      ]
+    },
+    "steps": {
+      "mean_delta": 3.7,
+      "paired_bootstrap_95": [
+        -15.104999999999999,
+        22.682999999999982
+      ]
+    },
+    "revisit_frac": {
+      "mean_delta": 0.06854835836922875,
+      "paired_bootstrap_95": [
+        0.030880953690972542,
+        0.10970577481453653
+      ]
+    },
+    "return_base": {
+      "mean_delta": -0.05046666666666667,
+      "paired_bootstrap_95": [
+        -0.15362399999999998,
+        0.05533599999999999
+      ]
+    }
+  },
+  {
+    "model": "camera_A2_none_bit1_s0",
+    "size": 4,
+    "contrast": "current_only_minus_normal",
+    "n": 50,
+    "delta_direction": "right_minus_left",
+    "success_gained": 4,
+    "success_lost": 5,
+    "success": {
+      "mean_delta": -0.02,
+      "paired_bootstrap_95": [
+        -0.14,
+        0.1
+      ]
+    },
+    "steps": {
+      "mean_delta": 6.36,
+      "paired_bootstrap_95": [
+        -11.640500000000001,
+        23.66199999999999
+      ]
+    },
+    "revisit_frac": {
+      "mean_delta": 0.08690635231190116,
+      "paired_bootstrap_95": [
+        0.04458869958474231,
+        0.13257347643703446
+      ]
+    },
+    "return_base": {
+      "mean_delta": -0.02024,
+      "paired_bootstrap_95": [
+        -0.12634466666666666,
+        0.086909
+      ]
+    }
+  },
+  {
+    "model": "local_marks_A2_none_bit1_s0",
+    "size": 3,
+    "contrast": "current_only_minus_normal",
+    "n": 50,
+    "delta_direction": "right_minus_left",
+    "success_gained": 7,
+    "success_lost": 11,
+    "success": {
+      "mean_delta": -0.08,
+      "paired_bootstrap_95": [
+        -0.24,
+        0.08
+      ]
+    },
+    "steps": {
+      "mean_delta": 21.78,
+      "paired_bootstrap_95": [
+        -1.8014999999999999,
+        47.98099999999989
+      ]
+    },
+    "revisit_frac": {
+      "mean_delta": 0.04317686813826014,
+      "paired_bootstrap_95": [
+        -0.002754127475826133,
+        0.09252850008781682
+      ]
+    },
+    "return_base": {
+      "mean_delta": -0.07851999999999999,
+      "paired_bootstrap_95": [
+        -0.22828733333333334,
+        0.06530166666666655
+      ]
+    }
+  },
+  {
+    "model": "local_marks_A2_none_bit1_s0",
+    "size": 4,
+    "contrast": "current_only_minus_normal",
+    "n": 50,
+    "delta_direction": "right_minus_left",
+    "success_gained": 4,
+    "success_lost": 7,
+    "success": {
+      "mean_delta": -0.06,
+      "paired_bootstrap_95": [
+        -0.2,
+        0.06
+      ]
+    },
+    "steps": {
+      "mean_delta": -0.38,
+      "paired_bootstrap_95": [
+        -26.7035,
+        26.904499999999974
+      ]
+    },
+    "revisit_frac": {
+      "mean_delta": 0.031313171525290374,
+      "paired_bootstrap_95": [
+        -0.015431746003721401,
+        0.07909065926513177
+      ]
+    },
+    "return_base": {
+      "mean_delta": -0.04774666666666666,
+      "paired_bootstrap_95": [
+        -0.17366833333333334,
+        0.06590700000000001
+      ]
+    }
+  },
+  {
+    "model": "pose_marks_A2_none_bit1_s0",
+    "size": 3,
+    "contrast": "current_only_minus_normal",
+    "n": 50,
+    "delta_direction": "right_minus_left",
+    "success_gained": 0,
+    "success_lost": 0,
+    "success": {
+      "mean_delta": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "steps": {
+      "mean_delta": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "revisit_frac": {
+      "mean_delta": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "return_base": {
+      "mean_delta": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  {
+    "model": "pose_marks_A2_none_bit1_s0",
+    "size": 4,
+    "contrast": "current_only_minus_normal",
+    "n": 50,
+    "delta_direction": "right_minus_left",
+    "success_gained": 0,
+    "success_lost": 0,
+    "success": {
+      "mean_delta": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "steps": {
+      "mean_delta": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "revisit_frac": {
+      "mean_delta": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "return_base": {
+      "mean_delta": 0.0,
+      "paired_bootstrap_95": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+]
