@@ -1,0 +1,320 @@
+{
+  "source": "results\\runs",
+  "runs": [
+    {
+      "run": "A0_goal_s0",
+      "episodes": 100,
+      "success": 0.96,
+      "steps_all": 46.52,
+      "steps_success": 35.958333333333336,
+      "revisit_frac": 0.12120317832393158,
+      "write_rate_episode_mean": 0.0
+    },
+    {
+      "run": "A0_goal_s1",
+      "episodes": 100,
+      "success": 0.99,
+      "steps_all": 36.82,
+      "steps_success": 34.16161616161616,
+      "revisit_frac": 0.09380789703683111,
+      "write_rate_episode_mean": 0.0
+    },
+    {
+      "run": "A0_goal_s2",
+      "episodes": 100,
+      "success": 0.99,
+      "steps_all": 35.3,
+      "steps_success": 32.62626262626262,
+      "revisit_frac": 0.08890308864228738,
+      "write_rate_episode_mean": 0.0
+    },
+    {
+      "run": "A1_goal_s0",
+      "episodes": 100,
+      "success": 1.0,
+      "steps_all": 24.03,
+      "steps_success": 24.03,
+      "revisit_frac": 0.04953269956547652,
+      "write_rate_episode_mean": 0.0
+    },
+    {
+      "run": "A1_goal_s1",
+      "episodes": 100,
+      "success": 1.0,
+      "steps_all": 25.12,
+      "steps_success": 25.12,
+      "revisit_frac": 0.03484432216805175,
+      "write_rate_episode_mean": 0.0
+    },
+    {
+      "run": "A1_goal_s2",
+      "episodes": 100,
+      "success": 0.99,
+      "steps_all": 34.64,
+      "steps_success": 31.95959595959596,
+      "revisit_frac": 0.0783162267173732,
+      "write_rate_episode_mean": 0.0
+    },
+    {
+      "run": "A2_goal_s0",
+      "episodes": 100,
+      "success": 0.96,
+      "steps_all": 47.78,
+      "steps_success": 37.270833333333336,
+      "revisit_frac": 0.10636656952698924,
+      "write_rate_episode_mean": 0.0
+    },
+    {
+      "run": "A2_goal_s1",
+      "episodes": 100,
+      "success": 0.96,
+      "steps_all": 43.06,
+      "steps_success": 32.354166666666664,
+      "revisit_frac": 0.11075546687879438,
+      "write_rate_episode_mean": 0.0
+    },
+    {
+      "run": "A2_goal_s2",
+      "episodes": 100,
+      "success": 0.94,
+      "steps_all": 54.51,
+      "steps_success": 38.840425531914896,
+      "revisit_frac": 0.11671636476087101,
+      "write_rate_episode_mean": 0.0
+    },
+    {
+      "run": "A3_goal_s0",
+      "episodes": 100,
+      "success": 0.94,
+      "steps_all": 53.97,
+      "steps_success": 38.265957446808514,
+      "revisit_frac": 0.1388248077225825,
+      "write_rate_episode_mean": 0.003612290220250838,
+      "write_context": {
+        "first_visit": {
+          "steps": 2911,
+          "episodes": 100,
+          "write_fraction_steps": 0.0037787701820680177,
+          "write_fraction_episode_mean": 0.00386921044631812
+        },
+        "revisited": {
+          "steps": 2486,
+          "episodes": 34,
+          "write_fraction_steps": 0.003218020917135961,
+          "write_fraction_episode_mean": 0.0026912178964923444
+        },
+        "unmarked": {
+          "steps": 5246,
+          "episodes": 100,
+          "write_fraction_steps": 0.0036218070911170418,
+          "write_fraction_episode_mean": 0.00428171419871532
+        },
+        "already_marked": {
+          "steps": 151,
+          "episodes": 12,
+          "write_fraction_steps": 0,
+          "write_fraction_episode_mean": 0
+        }
+      }
+    },
+    {
+      "run": "A3_goal_s1",
+      "episodes": 100,
+      "success": 0.95,
+      "steps_all": 51.42,
+      "steps_success": 38.33684210526316,
+      "revisit_frac": 0.1292152546228698,
+      "write_rate_episode_mean": 0.41488187045255337,
+      "write_context": {
+        "first_visit": {
+          "steps": 3320,
+          "episodes": 100,
+          "write_fraction_steps": 0.4183734939759036,
+          "write_fraction_episode_mean": 0.41201933446623096
+        },
+        "revisited": {
+          "steps": 1822,
+          "episodes": 38,
+          "write_fraction_steps": 0.4566410537870472,
+          "write_fraction_episode_mean": 0.43197213208633284
+        },
+        "unmarked": {
+          "steps": 1578,
+          "episodes": 100,
+          "write_fraction_steps": 0.3574144486692015,
+          "write_fraction_episode_mean": 0.3922926800667519
+        },
+        "already_marked": {
+          "steps": 3564,
+          "episodes": 87,
+          "write_fraction_steps": 0.4649270482603816,
+          "write_fraction_episode_mean": 0.4756107764671907
+        }
+      }
+    },
+    {
+      "run": "A3_goal_s2",
+      "episodes": 100,
+      "success": 0.96,
+      "steps_all": 44.32,
+      "steps_success": 33.666666666666664,
+      "revisit_frac": 0.11583272011449078,
+      "write_rate_episode_mean": 0.08576556872395029,
+      "write_context": {
+        "first_visit": {
+          "steps": 2797,
+          "episodes": 100,
+          "write_fraction_steps": 0.08580622095101895,
+          "write_fraction_episode_mean": 0.07972210397883563
+        },
+        "revisited": {
+          "steps": 1635,
+          "episodes": 33,
+          "write_fraction_steps": 0.17186544342507645,
+          "write_fraction_episode_mean": 0.09321979976301734
+        },
+        "unmarked": {
+          "steps": 2769,
+          "episodes": 100,
+          "write_fraction_steps": 0.06428313470566992,
+          "write_fraction_episode_mean": 0.06792963654848692
+        },
+        "already_marked": {
+          "steps": 1663,
+          "episodes": 62,
+          "write_fraction_steps": 0.20625375826819,
+          "write_fraction_episode_mean": 0.1750091021216178
+        }
+      }
+    }
+  ],
+  "paired_interventions": [
+    {
+      "run": "A2_goal_s0",
+      "intervention": "hidden",
+      "n": 100,
+      "delta_success": -0.02,
+      "delta_steps_all": 9.63,
+      "delta_revisit": 0.08714904650587452,
+      "n_shared_success": 91,
+      "delta_steps_shared_success": 4.868131868131868
+    },
+    {
+      "run": "A2_goal_s0",
+      "intervention": "random",
+      "n": 100,
+      "delta_success": -0.17,
+      "delta_steps_all": 47.75,
+      "delta_revisit": 0.1388894267584489,
+      "n_shared_success": 77,
+      "delta_steps_shared_success": 13.766233766233766
+    },
+    {
+      "run": "A2_goal_s1",
+      "intervention": "hidden",
+      "n": 100,
+      "delta_success": -0.04,
+      "delta_steps_all": 14.73,
+      "delta_revisit": 0.06898505113348462,
+      "n_shared_success": 90,
+      "delta_steps_shared_success": 6.344444444444444
+    },
+    {
+      "run": "A2_goal_s1",
+      "intervention": "random",
+      "n": 100,
+      "delta_success": -0.06,
+      "delta_steps_all": 20.67,
+      "delta_revisit": 0.0661700428408988,
+      "n_shared_success": 88,
+      "delta_steps_shared_success": 8.181818181818182
+    },
+    {
+      "run": "A2_goal_s2",
+      "intervention": "hidden",
+      "n": 100,
+      "delta_success": -0.06,
+      "delta_steps_all": 19.28,
+      "delta_revisit": 0.07406482439039304,
+      "n_shared_success": 87,
+      "delta_steps_shared_success": 10.344827586206897
+    },
+    {
+      "run": "A2_goal_s2",
+      "intervention": "random",
+      "n": 100,
+      "delta_success": -0.1,
+      "delta_steps_all": 25.33,
+      "delta_revisit": 0.08189566420709055,
+      "n_shared_success": 82,
+      "delta_steps_shared_success": 1.7317073170731707
+    },
+    {
+      "run": "A3_goal_s0",
+      "intervention": "hidden",
+      "n": 100,
+      "delta_success": 0.01,
+      "delta_steps_all": 3.27,
+      "delta_revisit": 0.019913273588013845,
+      "n_shared_success": 91,
+      "delta_steps_shared_success": 5.142857142857143
+    },
+    {
+      "run": "A3_goal_s0",
+      "intervention": "random",
+      "n": 100,
+      "delta_success": -0.34,
+      "delta_steps_all": 92.98,
+      "delta_revisit": 0.028338370946014147,
+      "n_shared_success": 59,
+      "delta_steps_shared_success": 21.135593220338983
+    },
+    {
+      "run": "A3_goal_s1",
+      "intervention": "hidden",
+      "n": 100,
+      "delta_success": 0.04,
+      "delta_steps_all": -7.39,
+      "delta_revisit": 0.01354566149609494,
+      "n_shared_success": 94,
+      "delta_steps_shared_success": 4.925531914893617
+    },
+    {
+      "run": "A3_goal_s1",
+      "intervention": "random",
+      "n": 100,
+      "delta_success": -0.14,
+      "delta_steps_all": 45.71,
+      "delta_revisit": 0.07779780973213868,
+      "n_shared_success": 79,
+      "delta_steps_shared_success": 18.569620253164558
+    },
+    {
+      "run": "A3_goal_s2",
+      "intervention": "hidden",
+      "n": 100,
+      "delta_success": 0.01,
+      "delta_steps_all": 4.95,
+      "delta_revisit": 0.01101111006191544,
+      "n_shared_success": 93,
+      "delta_steps_shared_success": 11.182795698924732
+    },
+    {
+      "run": "A3_goal_s2",
+      "intervention": "random",
+      "n": 100,
+      "delta_success": -0.23,
+      "delta_steps_all": 69.19,
+      "delta_revisit": 0.0940512061449788,
+      "n_shared_success": 71,
+      "delta_steps_shared_success": 23.211267605633804
+    }
+  ],
+  "caveats": [
+    "Los CSV históricos fijan semillas del ambiente, no el RNG de acciones.",
+    "Comparaciones pareadas por laberinto; no son trayectorias idénticas.",
+    "No se agrupan pasos como observaciones estadísticas independientes.",
+    "n_open cuenta vecinos de celdas, no bifurcaciones de habitaciones.",
+    "El promedio de pasos exitosos condiciona en conjuntos que pueden cambiar."
+  ]
+}
