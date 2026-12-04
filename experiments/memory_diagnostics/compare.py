@@ -30,6 +30,15 @@ def paired(left, right):
         delta = np.array([float(b[k][metric]) - float(a[k][metric]) for k in keys])
         interval = np.quantile(delta[indices].mean(axis=1), [.025, .975])
         result[metric] = {"mean_delta": float(delta.mean()), "paired_bootstrap_95": interval.tolist()}
+    common = [k for k in keys if float(a[k]["success"]) and float(b[k]["success"])]
+    result["steps_common_success"] = {"n": len(common), "mean_delta": None,
+                                      "paired_bootstrap_95": None}
+    if common:
+        delta = np.array([float(b[k]["steps"]) - float(a[k]["steps"]) for k in common])
+        draws = rng.integers(len(common), size=(2000, len(common)))
+        result["steps_common_success"].update(
+            mean_delta=float(delta.mean()),
+            paired_bootstrap_95=np.quantile(delta[draws].mean(axis=1), [.025, .975]).tolist())
     return result
 
 

@@ -52,9 +52,18 @@ def audit(root):
                 assert sum(1 for _ in f) - 1 == sum(int(r["steps"]) for r in rows)
             n_evals += 1
             n_episodes += len(rows)
+        for size in (3, 4):
+            hidden = root / "eval" / name / f"size{size}_hidden" / "episodes.csv"
+            no_write = root / "eval" / name / f"size{size}_no_write" / "episodes.csv"
+            if hidden.exists() and no_write.exists():
+                a, b = read_rows(hidden), read_rows(no_write)
+                keys = ("seed", "action_seed", "success", "steps", "revisit_frac", "return_base")
+                assert len(a) == len(b)
+                assert all(all(x[k] == y[k] for k in keys) for x, y in zip(a, b))
     return dict(stage=plan["stage"], models=len(expected), completed_commands=n_commands,
                 evaluations=n_evals, episodes=n_episodes, actual_train_steps=steps,
-                model_hashes_match=True, episode_summaries_match=True, step_rows_complete=True)
+                model_hashes_match=True, episode_summaries_match=True, step_rows_complete=True,
+                hidden_no_write_task_outcomes_match=True)
 
 
 def main():

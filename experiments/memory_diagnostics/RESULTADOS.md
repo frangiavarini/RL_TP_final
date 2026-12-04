@@ -98,6 +98,9 @@ Bloquear escrituras y ocultar marcas dan exactamente los mismos resultados de ta
 en todos los A3 del piloto, como corresponde a observaciones sin marcas desde el inicio.
 Una diferencia respecto de normal muestra sensibilidad a la entrada; no basta para
 probar que aprendió un código de memoria útil.
+Sobre los laberintos resueltos en ambas condiciones, ocultar las marcas de A3/goal
+agrega 10,49 pasos en 3×3 (39 pares) y 8,66 en 4×4 (32 pares). Los intervalos bootstrap
+del piloto incluyen cero en ambos casos: es una señal exploratoria, no evidencia concluyente.
 
 ## Qué significa reward shaping y si ya lo probaron
 

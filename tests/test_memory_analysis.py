@@ -38,6 +38,8 @@ def test_pairing_matches_seed_not_row_order(tmp_path):
     assert result["success_gained"] == 1
     assert result["success_lost"] == 0
     assert result["steps"]["mean_delta"] == -129
+    assert result["steps_common_success"]["n"] == 1
+    assert result["steps_common_success"]["mean_delta"] == 2
     b.write_text(header + "3,13,1,40,0.2,1\n1,11,1,12,0.1,1\n")
     with pytest.raises(ValueError):
         paired(a, b)

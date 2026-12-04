@@ -7,5 +7,6 @@
   "actual_train_steps": 1505280,
   "model_hashes_match": true,
   "episode_summaries_match": true,
-  "step_rows_complete": true
+  "step_rows_complete": true,
+  "hidden_no_write_task_outcomes_match": true
 }
