@@ -3,18 +3,14 @@
 Actualizado el 04/12/2026. Rama `codex/diagnostico-memoria`.
 Este documento complementa `docs/resultados.md`; no reemplaza las corridas del grupo.
 
-**Estado al cerrar la sesión (04/12, 08:28 Argentina):** piloto y ocho controles completos.
-Las dos corridas largas siguen en curso (~575k/2M pasos cada una); sus resultados
-finales no forman parte de este PR. La VM se apaga al terminar o fallar y tiene un
-límite externo de dos horas desde el arranque de las 08:01, aproximadamente las 10:01.
-No hace falta mantener este chat abierto. No reiniciar la VM para consultar resultados.
-Para retomarlas, descargar el prefijo
-`gs://rl-memoria-td-20261202-artifacts/followup/bit_entropy` a
-`runs/memory_diagnostics/bit_entropy_cloud`, comprobar `status.json` (dos trabajos
-con `ok: true`) y ejecutar los módulos `audit_results`, `summarize_suite`, `compare`
-y `plot_training` como con el piloto. Consultar que `rl-memory-pilot`, zona
-`us-central1-a`, proyecto `rl-memoria-td-20261202`, esté `TERMINATED`; si no lo está
-después del límite, detenerla. Conservar el bucket y los modelos.
+**Estado final verificado:** piloto, ocho controles y dos entrenamientos largos completos.
+La VM `rl-memory-pilot` se apagó automáticamente el 04/12 a las **09:29:25 de Argentina**;
+su estado es `TERMINATED`. No se iniciaron más recursos. Los resultados largos se
+descargaron de `gs://rl-memoria-td-20261202-artifacts/followup/bit_entropy` a
+`runs/memory_diagnostics/bit_entropy_cloud` y se auditaron: dos modelos, 18 comandos,
+16 evaluaciones, 1.600 episodios y 4.001.792 transiciones reales de entrenamiento.
+Las tablas, contrastes y curvas finales están en
+`results/memory_diagnostics/bit_entropy_2026_12_04`.
 
 ## La pregunta que conviene defender
 
@@ -173,11 +169,47 @@ Nuestro objetivo termina al encontrar una vez el cubo: esa diferencia puede hace
 menos necesaria la memoria. La sugerencia de una tarea con revisitas deliberadas
 es una inferencia para nuestro TP, no una réplica de sus resultados.
 
+## Seguimiento largo: más entropía no mejoró la tarea
+
+Se entrenaron desde cero dos A3 con cámara y shaping `goal`, semilla 0, pesos de
+entropía del bit 1 y 3. Cada uno completó 2.000.896 transiciones (~76 minutos), en
+paralelo. Evaluación: 100 laberintos nuevos por tamaño/intervención; estos laberintos
+son distintos de los del piloto. Comparar ambos modelos finales entre sí, no atribuir
+toda diferencia respecto del piloto al presupuesto porque también cambia el test.
+
+| Peso de entropía del bit | Tamaño | Éxito | Pasos, incluidos fallos | Acciones que escriben |
+|---|---|---:|---:|---:|
+| 1 (control) | 3×3 | 95% | 51,39 | 21,1% |
+| 3 | 3×3 | 95% | 68,77 | 42,9% |
+| 1 (control) | 4×4 | 82% | 108,92 | 21,6% |
+| 3 | 4×4 | 71% | 127,78 | 47,6% |
+
+El peso 3 mantiene una entropía mayor y escribe más, pero no mejora el éxito ni los
+pasos medios. En los 90 laberintos de 3×3 resueltos por ambos, usa 18,92 pasos más
+(IC bootstrap pareado 95%: 4,00 a 34,72). En 4×4 pierde 11 puntos de éxito respecto
+del control (IC sobre laberintos: -20 a -2 puntos). Son comparaciones entre dos
+políticas fijas con **una semilla de entrenamiento**, no evidencia de superioridad
+robusta entre entrenamientos. La entropía del control cae, pero esta corrida no
+reproduce el colapso casi a cero observado en una semilla histórica.
+
+Al ocultar marcas en 3×3, el control pasa de 95% a 90% y el peso 3 de 95% a 82%:
+hay mayor dependencia de esa entrada en el peso 3, sin una mejora de la tarea.
+En 4×4, ocultarlas cambia 82% a 86% para el control y 71% a 69% para el peso 3.
+No aparece una ventaja de memoria consistente al aumentar el tamaño. Marcas aleatorias
+perjudican a ambos; eso también cambia la distribución de observaciones y no demuestra
+por sí solo una memoria útil. `hidden` y `no_write` coinciden en los resultados de tarea
+de todos los episodios, comprobado por la auditoría.
+
+![Curvas del seguimiento largo](../../results/memory_diagnostics/bit_entropy_2026_12_04/training.png)
+
+Esta fase compara dos variantes de A3; no contiene un A2 nuevo de 2M y, por lo tanto,
+no permite afirmar que mejorar la exploración haga que A3 supere a A2.
+
 ## Próximo trabajo que más aporta
 
-1. Terminar la comparación acotada A3/cámara/goal, peso 1 frente a 3, 2M pasos cada
-   uno y una semilla. Responde si la exploración del bit sigue siendo un cuello de
-   botella después del piloto; no prueba superioridad entre semillas.
+1. Registrar el seguimiento de entropía como resultado negativo: más escritura y
+   mayor dependencia de marcas en 3×3 no se tradujeron en una mejor tarea. No seguir
+   aumentando ese peso sin una hipótesis nueva.
 2. Replicar únicamente una comparación prometedora con al menos tres semillas y
    test separado. No lanzar la matriz completa de 90M pasos por defecto.
 3. Para continuar sin cámara, priorizar **lectura de vecindad** o definir explícitamente
@@ -214,7 +246,8 @@ del experimento especifican el proyecto de RL explícitamente.
 El piloto se apagó solo tras unos 44 minutos de VM en el arranque que completó las
 corridas. El seguimiento tiene timeout interno y límite externo de dos horas por
 arranque; esos límites se aplican aunque el chat se interrumpa. La VM tiene CPU,
-no GPU. El saldo exacto restante de los créditos no está verificado: tiempo de VM
+no GPU. El seguimiento completo usó unos 88 minutos de VM y quedó apagado.
+El saldo exacto restante de los créditos no está verificado: tiempo de VM
 y una estimación de tarifa no equivalen a una factura. El disco y el bucket pueden
 generar un cargo pequeño aun con la VM apagada.
 La [tarifa de referencia publicada para c2d-highcpu-16](https://cloud.google.com/products/compute/pricing/compute-optimized?hl=en)
