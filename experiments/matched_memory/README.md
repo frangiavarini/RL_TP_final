@@ -4,6 +4,14 @@ Lote autónomo del 04/12/2026, rama `codex/comparacion-entornos`.
 Se apoya en el PR #22 de Fran (`9764d31`) y en el diagnóstico previo integrado en main.
 No modifica sus archivos: extiende `GridMemory` y envuelve el `MarkedMaze` original.
 
+**Despliegue confirmado:** código congelado `67d8e3a`, VM iniciada el 04/12 a las
+19:24:41 de Argentina, límite externo de cuatro horas (aproximadamente 23:25).
+Pasaron **37 tests en Linux en 28,15 s**. Ambas pruebas cortas terminaron; el estimador
+conservador calculó 4.895 segundos para el lote y permitió continuarlo. Se observaron
+los primeros cuatro entrenamientos de grilla avanzando por encima de 250k pasos.
+Esto confirma el arranque, no la finalización: consultar `status.json` y `exit.json`
+antes de informar resultados finales. El chat puede cerrarse sin interrumpir el servicio.
+
 ## Pregunta y plan cerrado
 
 ¿La diferencia entre grilla y MiniWorld se relaciona con la información disponible
