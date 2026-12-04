@@ -85,3 +85,20 @@ def test_sensor_contract_and_no_write(sensors, n_marks):
         assert reward == pytest.approx(info["reward_base"] + info["reward_shaping"])
     finally:
         env.close()
+
+
+def test_a2_current_only_preserves_constant_without_revealing_history():
+    from experiments.memory_diagnostics.envs import make_env
+    env = make_env({"mark_mode": "fixed"}, "local_marks", "current_only")
+    try:
+        env.reset(seed=0)
+        u = env.unwrapped
+        u.marks[:] = 1  # Simular historial previo, sin modificar la geometría.
+        obs, _, _, _, _ = env.step([0, 0])
+        assert obs["marks"][1] == 1  # El valor actual sigue siendo 1 como al entrenar A2.
+        assert np.all(obs["marks"][3:10:2] == 0)  # No revela las cuatro vecinas marcadas.
+        assert u._visible_marks().sum() == 1
+        assert u.marks.sum() > 1  # Se conserva el historial real para métricas.
+        assert env.observation_space.contains(obs)
+    finally:
+        env.close()

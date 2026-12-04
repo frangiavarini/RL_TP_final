@@ -24,7 +24,7 @@ def main():
     ap.add_argument("--episodes", type=int, default=100)
     ap.add_argument("--env-seed", type=int, default=2_000_000, help="Conjunto nuevo; no reutiliza el test histórico")
     ap.add_argument("--action-seed", type=int, default=3_000_000)
-    ap.add_argument("--intervention", choices=["normal", "hidden", "random", "no_write"], default="normal")
+    ap.add_argument("--intervention", choices=["normal", "hidden", "random", "no_write", "current_only"], default="normal")
     ap.add_argument("--maps", type=int, default=3)
     ap.add_argument("--threads", type=int, default=2)
     args = ap.parse_args()

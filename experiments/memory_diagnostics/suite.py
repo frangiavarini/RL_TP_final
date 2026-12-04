@@ -14,7 +14,9 @@ def train_jobs(root, stage):
     cases = [("camera", a, shaping, 1) for shaping in ("goal", "none") for a in ("A0", "A2", "A3")]
     cases += [("camera", "A3", "goal", 3)]
     cases += [(s, a, "none", 1) for s in ("pose_marks", "local_marks") for a in ("A0", "A1", "A2", "A3")]
-    seeds = [0] if stage == "pilot" else [0, 1, 2]
+    if stage == "bit_entropy":
+        cases = [("camera", "A3", "goal", w) for w in (1, 3)]
+    seeds = [0] if stage in ("pilot", "bit_entropy") else [0, 1, 2]
     budget = 100_000 if stage == "pilot" else 2_000_000
     jobs = []
     for sensors, agent, shaping, weight in cases:
@@ -68,7 +70,7 @@ def run_job(job, root):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["pilot", "confirmation", "generalization"])
+    ap.add_argument("stage", choices=["pilot", "bit_entropy", "confirmation", "generalization"])
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--models", type=Path, help="Carpeta de corridas históricas para generalization")
     ap.add_argument("--execute", action="store_true")
@@ -94,7 +96,7 @@ def main():
         jobs = train_jobs(args.out, args.stage)
     plan = {"stage": args.stage, "jobs": jobs, "missing_files": missing,
             "requested_train_steps": sum(j["requested_train_steps"] for j in jobs),
-            "note": "Pilot: una semilla/100k pasos, exploratorio; confirmation: 3 semillas/2M, test nuevo."}
+            "note": "Pilot: una semilla/100k; bit_entropy: A3 pesos 1/3, semilla 0, 2M; confirmation: matriz completa, 3 semillas/2M. Test nuevo para las fases largas."}
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "plan.json").write_text(json.dumps(plan, indent=2), encoding="utf-8")
     print(f"{len(jobs)} trabajos; {plan['requested_train_steps']:,} pasos solicitados; {len(missing)} archivos faltantes", flush=True)

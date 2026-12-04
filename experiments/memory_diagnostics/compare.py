@@ -51,7 +51,7 @@ def main():
             if not normal.exists():
                 continue
             targets = [(f"intervention:{view}", name, f"size{size}_{view}")
-                       for view in ("hidden", "random", "no_write")]
+                       for view in ("hidden", "random", "no_write", "current_only")]
             key = (meta["sensors"], meta["agent"], meta["env_kwargs"]["shaping"], meta["bit_entropy_weight"], meta["seed"])
             s, a, shaping, weight, seed = key
             if a == "A2" and (s, "A3", shaping, weight, seed) in index:

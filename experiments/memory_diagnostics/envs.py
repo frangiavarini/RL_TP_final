@@ -51,13 +51,19 @@ class NoWrite(gym.ActionWrapper):
 
 def make_env(kwargs, sensors="camera", intervention="normal"):
     import marcas  # noqa: F401
-    if intervention not in ("normal", "hidden", "random", "no_write"):
+    if intervention not in ("normal", "hidden", "random", "no_write", "current_only"):
         raise ValueError(intervention)
     kw = dict(kwargs, obs_marks_vector=True,
-              mark_view="normal" if intervention == "no_write" else intervention)
+              mark_view="normal" if intervention in ("no_write", "current_only") else intervention)
     if intervention == "no_write" and kw["mark_mode"] != "learned":
         raise ValueError("no_write solo es válido para A3")
-    env = gym.make("MarkedMaze-v0", **kw)
+    if intervention == "current_only":
+        if kw["mark_mode"] != "fixed":
+            raise ValueError("current_only es un control para A2")
+        from .current_only import CurrentCellReadout
+        env = CurrentCellReadout(**kw)
+    else:
+        env = gym.make("MarkedMaze-v0", **kw)
     if intervention == "no_write":
         env = NoWrite(env)
     return Sensors(env, sensors)

@@ -85,6 +85,10 @@ Hallazgos de la réplica:
 - En las semillas 1 y 2 hay más escritura en celdas ya marcadas que en no marcadas.
   Con un bit persistente, esas reescrituras no agregan información.
 
+`write_rate` cuenta acciones de escritura de A3, no las marcas automáticas de A2.
+Por eso A2 tiene `write_rate=0` aunque marque todas las celdas visitadas. El resumen
+nuevo agrega la fracción de celdas visitadas que quedaron marcadas, comparable entre agentes.
+
 ## Sensores: contratos explícitos
 
 | Nombre | Observación | Uso |
@@ -110,6 +114,12 @@ sobrescribe una carpeta existente. Reinicia la memoria LSTM en cada episodio.
 - `random`: observaciones de marcas aleatorias (también es cambio de distribución).
 - `no_write`: bloquea escrituras de A3 desde el inicio. En CSV, `value` es la propuesta
   de la política y `wrote` indica si realmente se escribió.
+- `current_only`: control adicional de A2, diseñado después de iniciar el piloto.
+  Conserva visible la marca de la celda actual y oculta las demás, tanto en imagen
+  como en vector. A2 siempre observa 1 en su celda actual durante entrenamiento;
+  `hidden` cambia también esa constante a 0. Comparar `normal`, `hidden` y este
+  control ayuda a distinguir dependencia de historia espacial de ese cambio de
+  distribución. No se agrega retroactivamente al plan original ni se mezcla con él.
 
 Se evalúa 3x3 y 4x4 con el mismo límite de 300 pasos, sin reentrenar ni cambiar sensores.
 Si todos fallan en 4x4, no distingue falta de memoria de dificultad de transferencia.
@@ -145,6 +155,21 @@ robusta. El modo `confirmation` genera la misma matriz con 2M pasos y tres semil
 (45 entrenamientos, 90M pasos). No se lanza automáticamente: elegir después del piloto
 solo la comparación que discrimine las hipótesis, con controles completos.
 El conjunto de confirmación usa semillas de ambiente distintas del piloto/histórico.
+
+El piloto completó las 15 corridas y 76 evaluaciones (3.800 episodios); los modelos
+y datos crudos se descargaron a `runs/memory_diagnostics/pilot_cloud`. Ver tablas y
+figura en `results/memory_diagnostics/pilot_2026_12_03`. Son 100k pasos y una semilla,
+no una réplica de los entrenamientos largos originales.
+
+Seguimiento acotado, definido después del piloto: `suite bit_entropy` genera SOLO
+dos corridas A3/cámara/goal con pesos de entropía 1 y 3, semilla 0 y 2M pasos cada
+una. No es confirmación entre semillas. Evalúa 100 episodios nuevos por condición.
+El piloto favoreció al peso 1; este seguimiento pregunta si el resultado persiste
+con más entrenamiento, sin elegir retrospectivamente el mejor presupuesto.
+`cloud_followup.sh` ejecuta primero ocho controles `current_only` sobre los cuatro
+modelos A2 del piloto y luego esas dos corridas. Usa una copia nueva del código,
+conserva los resultados del piloto, reutiliza sus dependencias, limita el entrenamiento
+a 5.400 segundos y apaga la VM al salir. Mantener además el límite externo de dos horas.
 
 No se reanudan entrenamientos incompletos automáticamente. El runner saltea comandos
 terminados con la misma especificación; una carpeta de entrenamiento parcial requiere

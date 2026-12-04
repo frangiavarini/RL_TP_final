@@ -18,6 +18,10 @@ def main():
         meta = yaml.safe_load((args.root / "models" / model_name / "run.yaml").read_text(encoding="utf-8"))
         manifest = json.loads((path.parent / "manifest.json").read_text(encoding="utf-8"))
         summary = json.loads(path.read_text(encoding="utf-8"))
+        with (path.parent / "episodes.csv").open(newline="", encoding="utf-8") as f:
+            episodes = list(csv.DictReader(f))
+        marked_fraction = sum(float(e["marked_cells"])/max(float(e["cells_visited"]), 1)
+                              for e in episodes) / len(episodes)
         rows.append(dict(model=model_name, condition=condition, agent=meta["agent"],
                          seed=meta["seed"], sensors=meta.get("sensors", "camera"),
                          shaping=meta["env_kwargs"]["shaping"],
@@ -25,6 +29,7 @@ def main():
                          train_steps_requested=meta["config"]["total_timesteps"],
                          eval_env_seed=manifest["env_seed"], eval_action_seed=manifest["action_seed"],
                          model_sha256=manifest["model_sha256"], **summary))
+        rows[-1]["marked_fraction_episode_mean"] = marked_fraction
     if not rows:
         raise SystemExit("Todavía no hay evaluaciones completas")
     args.out.mkdir(parents=True, exist_ok=True)

@@ -22,6 +22,13 @@ def test_pilot_is_bounded_and_entropy_has_a_matched_control(tmp_path):
     assert len({j["commands"][0][j["commands"][0].index("--out")+1] for j in jobs}) == 15
 
 
+def test_long_entropy_diagnostic_is_only_two_matched_runs(tmp_path):
+    jobs = train_jobs(tmp_path, "bit_entropy")
+    assert len(jobs) == 2
+    assert sum(j["requested_train_steps"] for j in jobs) == 4_000_000
+    assert {j["name"] for j in jobs} == {"camera_A3_goal_bit1_s0", "camera_A3_goal_bit3_s0"}
+
+
 def test_pairing_matches_seed_not_row_order(tmp_path):
     header = "seed,action_seed,success,steps,revisit_frac,return_base\n"
     a, b = tmp_path / "a.csv", tmp_path / "b.csv"
