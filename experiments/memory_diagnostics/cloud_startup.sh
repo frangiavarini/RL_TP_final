@@ -38,7 +38,10 @@ tar -xzf "$work/source.tar.gz" -C "$work"
 cd "$work"
 python3 -m venv .venv
 source .venv/bin/activate
-pip install --quiet torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+pip install --quiet --upgrade pip
+# El índice de PyTorch no publica todas las dependencias de compilación de sus
+# dependencias transitivas. Resolverlas en PyPI y fijar explícitamente torch CPU.
+pip install --quiet 'torch==2.9.1+cpu' --extra-index-url https://download.pytorch.org/whl/cpu
 pip install --quiet -r requirements.txt
 export PYTHONPATH=. OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONUNBUFFERED=1
 echo 'DIAG| tests'
