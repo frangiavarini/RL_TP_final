@@ -58,3 +58,50 @@ Coincide con la corrida de GCP en lo cualitativo:
   En la semilla 0, la entropía de la cabeza del bit colapsó a 0,03 durante el entrenamiento.
 
 Tiempos (c2d-standard-16, 4 corridas en paralelo): ~2 h por corrida (~280 pasos/s); A1, ~6,5 h (~86 pasos/s).
+
+## Qué escribe el agente
+
+Analizamos las decisiones de A3 con shaping `goal` en las evaluaciones normales
+de la réplica del 26/11. La unidad es una acción. «Primera visita» incluye
+los pasos que el agente pasa en la celda antes de salir por primera vez.
+Se cuenta toda orden de escribir, incluso cuando la celda ya tiene un 1.
+Las tasas de la última columna se calculan dando el mismo peso a cada semilla.
+El número entre paréntesis indica escrituras sobre decisiones en ese contexto.
+
+| Contexto | Semilla 0 | Semilla 1 | Semilla 2 | Media ± DE |
+|---|---:|---:|---:|---:|
+| Todas | 0.4 % (19/5397) | 43.2 % (2221/5142) | 11.8 % (521/4432) | 18.4 ± 22.2 % |
+| Primera visita | 0.4 % (11/2911) | 41.8 % (1389/3320) | 8.6 % (240/2797) | 16.9 ± 22.0 % |
+| Revisita | 0.3 % (8/2486) | 45.7 % (832/1822) | 17.2 % (281/1635) | 21.1 ± 22.9 % |
+| Callejón | — | — | — | — |
+| Pasillo | 0.0 % (0/16) | 40.9 % (9/22) | 11.5 % (3/26) | 17.5 ± 21.1 % |
+| Cruce | 0.4 % (19/5381) | 43.2 % (2212/5120) | 11.8 % (518/4406) | 18.4 ± 22.2 % |
+| Sin marca | 0.4 % (19/5246) | 35.7 % (564/1578) | 6.4 % (178/2769) | 14.2 ± 18.9 % |
+| Ya marcada | 0.0 % (0/151) | 46.5 % (1657/3564) | 20.6 % (343/1663) | 22.4 ± 23.3 % |
+
+La conducta cambia mucho entre entrenamientos. La semilla 0 escribió en
+19 de 5.397 decisiones y la semilla 1 en 2.221 de 5.142. En esta última,
+1.657 órdenes volvieron a escribir sobre una celda marcada. En la semilla 2
+la tasa fue mayor durante revisitas que durante la primera visita
+(17,2 % frente a 8,6 %). Las tasas son descriptivas: cambian tanto la política
+como las trayectorias que cada política genera.
+
+La geometría se clasifica contando vecinas accesibles desde la celda en la
+grilla de MiniWorld. Con esa definición, 14.907 de 14.971 decisiones fueron
+en celdas con al menos tres vecinas accesibles. Hubo solo 64 decisiones en
+pasillos y ninguna en callejones. La tabla permite describir cuándo se
+escribió según las visitas, con evidencia muy limitada para comparar
+tipos de celda.
+
+El mismo laberinto de evaluación (semilla 1.000.000) ilustra la diferencia
+entre políticas. Las semillas 0, 1 y 2 completaron la tarea en 104, 23 y 41
+pasos y dejaron 0, 6 y 1 celdas marcadas respectivamente. [Mapa de la
+semilla 0](../results/runs/A3_goal_s0/eval/normal_model/maps/ep000.png),
+[semilla 1](../results/runs/A3_goal_s1/eval/normal_model/maps/ep000.png),
+[semilla 2](../results/runs/A3_goal_s2/eval/normal_model/maps/ep000.png).
+
+Para regenerar la tabla:
+
+```bash
+python scripts/analyze_writes.py results/runs
+```

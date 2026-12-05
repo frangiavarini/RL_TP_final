@@ -89,3 +89,35 @@ Los episodios y modelos quedaron en `runs/grid_memory/` y
 `runs/miniworld_memory/`. Se verificaron 1.500 episodios y tres semillas
 completas por condición. Pasaron los dos tests de la grilla y los 13 tests
 del repositorio con el render sustituido para MiniWorld.
+
+## Caso de diagnóstico para el informe
+
+**Síntoma.** En el MiniWorld del repositorio, la marca automática leída en la
+celda actual vale 1 en la primera visita y en la revisita. En las corridas
+históricas con cámara, el agente sin memoria ya resolvía el 95,7 % de los
+laberintos. La observación y el margen de mejora del agente base son dos
+factores que pueden hacer difícil detectar una ventaja de la memoria.
+
+**Hipótesis.** La lectura puede perder la información histórica cuando la
+escritura ocurre primero. También puede ocurrir que el bit sí informe sobre
+las visitas y que PPO resuelva la tarea con las demás observaciones o que
+tenga dificultad para aprender una acción útil a partir de ese bit.
+
+**Experimento discriminante.** Forzamos una primera visita y un retorno al
+mismo lugar, registrando el bit antes y después de modificar el orden.
+Después entrenamos ambos agentes sin cámara ni shaping, con la misma
+posición y orientación observables, el mismo marcado automático, la misma
+recompensa y el mismo presupuesto. La traza verifica si el bit distingue
+las visitas y la evaluación de PPO mide si esa señal mejora la tarea.
+
+**Evidencia.** La traza cambia de `1, 1` a `0, 1` al leer la marca previa.
+En 300 episodios por condición el éxito pasa de 54 % a 48 %. El cambio
+corrige la pérdida de información en el bit. Con 65.536 pasos de entrenamiento
+por modelo, la información recuperada no produjo una mejora media. El
+resultado corresponde a esta implementación y queda por contrastar con
+la comparación del grupo en ambos entornos.
+
+**Lección.** Antes de entrenar, conviene comprobar con dos trayectorias
+qué diferencia llega a la política y cuándo. Después, medir si esa señal
+cambia el éxito y las revisitas en los mismos mapas, con varias semillas
+de entrenamiento.
