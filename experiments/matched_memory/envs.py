@@ -139,10 +139,25 @@ class Measurements(gym.Wrapper):
         return obs, reward, term, trunc, info
 
 
-def make_env(kind, mode, view="normal", fast=True):
+class WallSensors(gym.ObservationWrapper):
+    """Cuatro canales N/E/S/O; el control conserva los canales pero los pone en cero."""
+    def __init__(self, env, walls):
+        super().__init__(env)
+        self.walls = walls
+        self.observation_space = spaces.Box(-1., 1., (7,), dtype=np.float32)
+
+    def observation(self, obs):
+        accessible = self.unwrapped.paths[self.unwrapped.cell] if self.walls == "local" else np.zeros(4)
+        return np.concatenate((obs, np.asarray(accessible, dtype=np.float32))).astype(np.float32)
+
+
+def make_env(kind, mode, view="normal", fast=True, walls=None):
     if mode not in MODES or kind not in ("grid", "miniworld") or view not in ("normal", "hidden", "no_write"):
         raise ValueError((kind, mode, view))
     if view == "no_write" and mode != "learned":
         raise ValueError("no_write requiere escritura aprendida")
+    if walls is not None and (kind != "grid" or walls not in ("blind", "local")):
+        raise ValueError("Información de paredes: solo blind/local en grilla")
     env = GridReadout(mode, view == "hidden") if kind == "grid" else MiniReadout(mode, view == "hidden", fast)
-    return Measurements(env, kind, mode, view)
+    env = Measurements(env, kind, mode, view)
+    return WallSensors(env, walls) if walls is not None else env
