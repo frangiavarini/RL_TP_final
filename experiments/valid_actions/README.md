@@ -46,6 +46,14 @@ Se comprueba el buffer real de MaskablePPO: un truncamiento conserva
 `r + gamma * V(observacion_final)`; un terminal verdadero no agrega bootstrap.
 Esto conecta con PPO, observación parcial y evaluación controlada vistos en la materia.
 
+Referencias verificadas en los materiales locales de la materia (numeración PDF):
+`Clase 3 - Bases del RL`, p. 7 (POMDP); `Clase 10 - Gradientes de política avanzados`,
+p. 19 (PPO); `Clase 12,13 - Exploración`, p. 2 (dificultad de atribuir recompensa
+lejana a acciones), pp. 12 y 35 (bonos por exploración). Estas últimas motivan una
+posible prueba posterior; **este lote no añade ningún bono**. La exclusión de acciones
+es un control de ingeniería documentado con SB3-Contrib, no se afirma que sea un
+método enseñado en esas diapositivas.
+
 El resultado original 67%/44% sigue sin implementación identificada al revisar
 las ramas remotas el 5/12. La única incorporación de `experiments/grid_memory.py`
 en el historial es `9764d31`, de Fran. No es una réplica del resultado de Anita.
@@ -68,3 +76,12 @@ gcloud storage rsync -r gs://rl-memoria-td-20261202-artifacts/valid-20261205 run
 Consultar `exit.json` (código 0), `runs/batch/status.json` (complete y 18 trabajos
 correctos) y `tests.log`. La detención por presupuesto o un trabajo fallido se
 informan como lote incompleto, nunca como resultado negativo de aprendizaje.
+
+## Lanzamiento verificado
+
+Código congelado `a887f73`; VM iniciada el 5/12/2026 a las 10:57:56 de Argentina.
+Corte externo a las 12:57:56. Los **53 tests en Linux** pasaron en 27,85 segundos.
+Los dos smoke tests completaron 16.384 pasos y la suite estimó preventivamente
+2.708 segundos (45 minutos), por debajo de su límite. El resultado de la matriz
+se debe consultar en el estado del bucket; un lanzamiento correcto no implica
+que los 18 modelos hayan finalizado.
