@@ -97,6 +97,13 @@ de #23. Una integración razonable es revisar #22 y #23, y luego **un único PR 
 codex/marcas-vecinas a main** para todo este recorrido. Las ramas anteriores son
 antecesoras; no requieren PR adicionales. No se borraron ni se fusionó main aquí.
 
+Verificación de PR abiertos: #22 apunta a `main`; #23 apunta a
+`diagnostico-sin-camara`. Después de integrar #22, comprobar/cambiar la base de
+#23 a `main` antes de integrarlo, para que no quede solo en la rama anterior.
+La tabla de escritura de #23 se regeneró desde su script contra `results/runs`
+y coincide con los valores documentados. Describe MiniWorld histórico, no la
+escritura aprendida de los nuevos lotes de grilla. No se aprobaron ni fusionaron PR.
+
 Las ramas ya estaban publicadas en GitHub; eso no implica que los cambios estén
 integrados en main ni que el grupo haya leído los resultados.
 
