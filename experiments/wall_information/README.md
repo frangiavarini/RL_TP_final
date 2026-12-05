@@ -77,6 +77,16 @@ Consultar `tests.log`, `exit.json`, `runs/batch/status.json`, `summary.csv` y
 Finalización correcta: exit_code 0, state complete y 24 trabajos con ok true.
 Los artefactos previos quedan en otros prefijos y no se modifican.
 
+### Lanzamiento verificado (5 de diciembre de 2026)
+
+Código congelado: `ea6c186d1dca674560b7bbb50d46969756992db1`.
+Inicio de la VM: 03:01:08 de Argentina; límite externo: 05:01:08.
+Pasaron los **44 tests en Linux** y los dos smoke tests. La estimación preventiva
+fue de 3.473 segundos (58 minutos), por debajo del límite interno de 100 minutos.
+Se verificaron cuatro entrenamientos simultáneos con 524.288 pasos cada uno y
+el respaldo de `estimate.json` en el bucket. Esto acredita el arranque y el respaldo,
+no la finalización: consultar `status.json` y `exit.json` para el resultado final.
+
 ```powershell
 gcloud compute instances describe rl-memory-pilot --project=rl-memoria-td-20261202 --zone=us-central1-a --format="value(status)"
 gcloud storage cat gs://rl-memoria-td-20261202-artifacts/walls-20261205/runs/batch/status.json
