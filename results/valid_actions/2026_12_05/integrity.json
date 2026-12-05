@@ -1,0 +1,31 @@
+{
+  "models": 18,
+  "train_steps": 18008064,
+  "evaluations": 36,
+  "evaluation_episodes": 7200,
+  "random_episodes": 400,
+  "model_sha256": {
+    "all_auto_before_s0": "0b5b0f4f941eb1b7f7c2be42017c8ed04b7f30e6836b87e38f69a6931d1b2ae0",
+    "all_auto_before_s1": "36ed050394d2d52c1ec268fe88b59978154ad8fd40070ebc08c3b25f891c42ae",
+    "all_auto_before_s2": "5d30006dfbc4c5a65f3c1487722dae9745f1880b8fdbb92939b2fa800147f818",
+    "all_learned_s0": "8c55e41849014a333d14249034ce15c6e2bba10e17ac2bf062174e19d7975233",
+    "all_learned_s1": "046dccca2dfc4aaa24f90a1b65aa587d379bab6acd496143875049010f35add4",
+    "all_learned_s2": "d33310bb0227e5f06a4138f614780006e581dd87349ea06f56ba10f3131162a2",
+    "all_none_s0": "cd80869ba308859dfb98e6de87667c5e92359472166c06a01fe2ab84b569ba79",
+    "all_none_s1": "de4fdb5b903f94b30eb9fa18377c1c08205ba54235b0c41c84babac5d8f0cc21",
+    "all_none_s2": "f6d051e4a4addb0b58bd4a547d5600d600fcb45720aafc03ade2aa9ff6ef8cfe",
+    "legal_auto_before_s0": "8c59e5c76b5c7a19835631f56976438787b7a11d8e88a3f50c31b4a9d158a6f2",
+    "legal_auto_before_s1": "5176a1be1de4782929cdff64fb67a71bacfd01681ddb17a103fb5f1d97b0fb51",
+    "legal_auto_before_s2": "40947431df97ec6df7b05d2993f26c2b8579ff26ea0ef2db010c2ca3d6878f9a",
+    "legal_learned_s0": "03b7bc9d7379095d89956d86b9ce7afe000bc4960a94202e0c40e48c94e794e5",
+    "legal_learned_s1": "85c3a8ebd5153a2e8e244f3cd528f726baf6ea736876dec35281cecd6b8a656b",
+    "legal_learned_s2": "41928f810717955ee393dc0c5bbbcc47c151aef3c149ad4ae4245b5218c7c6c4",
+    "legal_none_s0": "18f39804ad58c414fda7b8e2cd161cd87da24280c4cd4c2ac7f0ecc6ac16dfd0",
+    "legal_none_s1": "3de6b8637e5e5c3998fe7d44769ec4f698315eb3c223c06416a216ca291842e8",
+    "legal_none_s2": "c3c1935c063d1f556b55a5f985cebaa44408126522230711f13ab51f224f26dc"
+  },
+  "summaries_and_seeds_verified": true,
+  "legal_blocked_fraction_zero": true,
+  "hidden_no_write_task_outcomes_equal": true,
+  "common_initial_distances": true
+}
