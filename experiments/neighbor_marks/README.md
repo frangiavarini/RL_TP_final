@@ -100,3 +100,13 @@ gcloud storage rsync -r gs://rl-memoria-td-20261202-artifacts/neighbors-20261205
 Finalización correcta requiere `exit.json` con exit_code 0, status complete con
 nueve trabajos correctos y `analysis/integrity.json`. Un timeout o error de análisis
 se informa como problema técnico, no como resultado negativo de aprendizaje.
+
+## Lanzamiento verificado (5/12/2026)
+
+Código congelado: `3d07a37a0448478c77d3aa49ef3095b28c99793d`.
+Inicio de VM: 13:45:57 de Argentina; corte externo: 14:45:57.
+Pasaron **60 tests en Linux** en 30,49 segundos y los dos smoke tests de 16.384
+pasos. Estimación preventiva de la suite: 1.543 segundos (26 minutos), por debajo
+de su límite. Se verificaron cuatro entrenamientos simultáneos con 49.152 pasos
+cada uno. Esto confirma el arranque; consultar el estado y el análisis del bucket
+para conocer la finalización y los resultados, todavía pendientes al registrar esto.
