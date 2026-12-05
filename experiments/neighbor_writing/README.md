@@ -74,3 +74,10 @@ gcloud storage rsync -r gs://rl-memoria-td-20261202-artifacts/writing-20261205 r
 
 Exigir exit_code 0, status complete con nueve trabajos y analysis/integrity.json.
 Todo se integra desde la rama existente `codex/marcas-vecinas`.
+
+## Lanzamiento
+
+Código congelado `65170a3`. VM iniciada el 5/12/2026 a las **15:58:28** de Argentina;
+corte externo a las **16:58:28**. Pasaron **66 tests en Linux**, en 34,70 segundos.
+Los resultados del lote se mantienen pendientes hasta verificar estado, código de
+salida y auditoría. El resultado de vecinos anterior ya está completo y respaldado.

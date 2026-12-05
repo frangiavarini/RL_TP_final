@@ -1,8 +1,7 @@
 # Borrador breve para Gaby
 
-Enviar una vez confirmado el inicio de la última comparación. No enviado desde
-esta sesión. Ajustar «estamos cerrando» por «cerramos» y agregar una frase con el
-resultado si ya terminó.
+La última comparación ya arrancó. No enviado desde esta sesión. Ajustar «estamos
+cerrando» por «cerramos» y agregar una frase con el resultado si ya terminó.
 
 Hola Gaby, ¿cómo estás?
 

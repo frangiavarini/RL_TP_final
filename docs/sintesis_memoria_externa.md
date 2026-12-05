@@ -95,3 +95,14 @@ antecesoras; no requieren PR adicionales. No se borraron ni se fusionó main aqu
 
 Las ramas ya estaban publicadas en GitHub; eso no implica que los cambios estén
 integrados en main ni que el grupo haya leído los resultados.
+
+La última comparación arrancó el 5/12 a las 15:58 de Argentina, con corte máximo
+a las 16:58 y 66 tests Linux aprobados. No se crearon ramas adicionales. El conector
+de GitHub devolvió 403 al intentar abrir un borrador de PR; **la PR no fue creada**.
+Puede abrirse desde [esta comparación única](https://github.com/frangiavarini/RL_TP_final/compare/main...codex/marcas-vecinas?expand=1).
+Título sugerido: «Consolidar el diagnóstico de memoria y la lectura de marcas vecinas».
+Descripción breve: «Reúne los controles de entornos, paredes y movimientos válidos,
+y demuestra una mejora consistente al leer marcas vecinas (56,7% frente a 30,7%).
+Incluye protocolo, resultados por semilla y auditorías; la comparación final de
+escritura automática/aprendida sigue pendiente. Leer docs/sintesis_memoria_externa.md.
+Continúa #22 y respeta el análisis de Fran en #23».
