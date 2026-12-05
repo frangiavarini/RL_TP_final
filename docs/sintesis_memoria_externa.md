@@ -19,8 +19,13 @@ programada de preferir vecinos no visitados logra 61,5%; el aleatorio legal, 31,
 La regla no es aprendida. La caída por ocultar mezcla dependencia de información
 y cambio de distribución, por lo que se interpreta junto con los controles entrenados.
 
-**Alcance:** memoria y escritura automática en una grilla; aún no escritura
-aprendida ni explicación causal completa de la diferencia con MiniWorld.
+**Último lote ya completo:** con lectura vecina común, escritura aprendida logró
+42,5% frente a 34,2% sin marcas y 54,7% con marcado automático. Superó al control
+sin marcas en las tres semillas (+17 / +4 / +4 puntos). Al impedir escribir cayó
+a 27,2%. Es otro conjunto de evaluación: no mezclar esos porcentajes con los de arriba.
+
+**Alcance:** beneficio de memoria automática y evidencia de escritura aprendida útil
+en esta grilla; no explicación causal completa de la diferencia con MiniWorld.
 El 67%/44% fue comunicado por Anita por mail sin código/PR compartido: es un
 antecedente reportado, no una réplica ni una cifra verificada en estos experimentos.
 
@@ -33,7 +38,7 @@ antecedente reportado, no una réplica ni una cifra verificada en estos experime
 | ¿Falta información de paredes? | Agregar pasajes reduce choques, pero PPO queda cerca del aleatorio. | Mejora perceptiva insuficiente para una búsqueda eficaz. |
 | ¿Los choques explican todo? | Excluirlos mejora éxito, pero PPO queda por debajo del aleatorio legal en ese test. | Evitar paredes es solo parte de la dificultad. |
 | ¿Importa dónde se lee la memoria? | Vecinos 56,7%, actual 28,3%, ninguna 30,7%; fuerte caída al ocultar vecinos. | La lectura espacial convierte el historial en información útil para elegir salidas. |
-| ¿Aprende a escribir con esa lectura? | Último lote definido: none / automática / aprendida, tres semillas y orden de escritura común. | Pendiente; no hace falta que dé positivo para cerrar el informe. |
+| ¿Aprende a escribir con esa lectura? | Learned 42,5%, none 34,2%, automatic 54,7%; learned cae a 27,2% sin escritura. | Aprende a usar memoria escrita, con menor eficacia y más variabilidad que automatic. |
 
 **No graficar los porcentajes de lotes diferentes como una sola curva de mejora:**
 se usaron tests nuevos y cambiaron contratos de observación/acción. Las conclusiones
@@ -64,10 +69,9 @@ no se presenta como un contenido que necesariamente se haya enseñado en clase.
 
 1. Escribir ahora problema, hipótesis, ambientes, protocolo y diagnóstico. Usar el
    mail de Fran como base narrativa y sumar el resultado de lectura vecina.
-2. Ejecutar **solo** la comparación final de escritura, con límite de una hora de
-   VM. Si falla por un problema técnico, informarlo y conservar el resultado previo;
-   no iniciar una búsqueda de configuraciones antes de entregar.
-3. Incorporar el resultado, positivo o negativo, y revisar que el abstract y las
+2. La comparación final de escritura está **completa y auditada**. No iniciar
+   nuevos entrenamientos antes de entregar; pasar a redacción e integración.
+3. Incorporar ambos resultados positivos y sus límites, y revisar que el abstract y las
    conclusiones distingan memoria automática, escritura aprendida y controles.
 4. Cerrar con límites: MiniWorld con poco margen de mejora en el escenario pequeño,
    lectura que puede ser constante o insuficiente, observación parcial, tres semillas
@@ -81,7 +85,7 @@ LSTM nuevos, shaping nuevo, más bits, tamaños o arquitecturas. Son trabajos fu
 ## Qué leer y qué integrar
 
 - [Resultado central de vecinos](../experiments/neighbor_marks/RESULTADOS.md).
-- [Comparación final de escritura: protocolo](../experiments/neighbor_writing/README.md).
+- [Comparación final de escritura: resultados](../experiments/neighbor_writing/RESULTADOS.md).
 - [Comparación de entornos](../experiments/matched_memory/RESULTADOS.md).
 - [Información de paredes y curvas](../experiments/wall_information/RESULTADOS.md).
 - [Movimientos válidos](../experiments/valid_actions/RESULTADOS.md).
@@ -96,13 +100,15 @@ antecesoras; no requieren PR adicionales. No se borraron ni se fusionó main aqu
 Las ramas ya estaban publicadas en GitHub; eso no implica que los cambios estén
 integrados en main ni que el grupo haya leído los resultados.
 
-La última comparación arrancó el 5/12 a las 15:58 de Argentina, con corte máximo
-a las 16:58 y 66 tests Linux aprobados. No se crearon ramas adicionales. El conector
+La última comparación arrancó el 5/12 a las 15:58 y la VM se apagó a las 16:20
+(UTC−3), con nueve modelos completos, auditoría correcta y 66 tests Linux aprobados.
+No se crearon ramas adicionales. El conector
 de GitHub devolvió 403 al intentar abrir un borrador de PR; **la PR no fue creada**.
 Puede abrirse desde [esta comparación única](https://github.com/frangiavarini/RL_TP_final/compare/main...codex/marcas-vecinas?expand=1).
 Título sugerido: «Consolidar el diagnóstico de memoria y la lectura de marcas vecinas».
 Descripción breve: «Reúne los controles de entornos, paredes y movimientos válidos,
 y demuestra una mejora consistente al leer marcas vecinas (56,7% frente a 30,7%).
-Incluye protocolo, resultados por semilla y auditorías; la comparación final de
-escritura automática/aprendida sigue pendiente. Leer docs/sintesis_memoria_externa.md.
+Incluye protocolo, resultados por semilla y auditorías. La escritura aprendida
+llegó a 42,5% frente a 34,2% sin marcas y 54,7% automática, con caída a 27,2%
+al impedir escribir. Leer docs/sintesis_memoria_externa.md.
 Continúa #22 y respeta el análisis de Fran en #23».

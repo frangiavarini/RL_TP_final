@@ -1,0 +1,8 @@
+left,right,delta_pp_by_seed,delta_pp_mean
+none/normal,automatic/normal,"[18.5, 24.0, 19.0]",20.5
+automatic/normal,learned/normal,"[-1.5, -20.0, -15.0]",-12.166666666666666
+none/normal,learned/normal,"[17.0, 4.0, 4.0]",8.333333333333334
+automatic/normal,automatic/hidden,"[-31.0, -28.999999999999996, -28.499999999999996]",-29.499999999999996
+learned/normal,learned/hidden,"[-17.5, -8.0, -20.5]",-15.333333333333334
+learned/normal,learned/hide_neighbors,"[-14.499999999999998, -10.5, -18.0]",-14.333333333333332
+learned/normal,learned/no_write,"[-17.5, -8.0, -20.5]",-15.333333333333334

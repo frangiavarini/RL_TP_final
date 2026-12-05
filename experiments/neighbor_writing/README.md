@@ -79,5 +79,5 @@ Todo se integra desde la rama existente `codex/marcas-vecinas`.
 
 Código congelado `65170a3`. VM iniciada el 5/12/2026 a las **15:58:28** de Argentina;
 corte externo a las **16:58:28**. Pasaron **66 tests en Linux**, en 34,70 segundos.
-Los resultados del lote se mantienen pendientes hasta verificar estado, código de
-salida y auditoría. El resultado de vecinos anterior ya está completo y respaldado.
+**Actualización:** lote completo, exit_code 0 y auditorías local/cloud coincidentes.
+La VM se apagó a las 16:20:19 (UTC−3). Ver [RESULTADOS.md](RESULTADOS.md).

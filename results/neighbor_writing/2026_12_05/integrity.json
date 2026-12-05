@@ -1,0 +1,21 @@
+{
+  "models": 9,
+  "training_steps": 9004032,
+  "evaluation_episodes": 4800,
+  "baseline_episodes": 400,
+  "model_sha256": {
+    "automatic_s0": "2d610aa9796405856bc94ff896a8d3471679cf73d94a9c621233a59178b85f57",
+    "automatic_s1": "169169860c258471df2b4c3fa4c99e7329cd55b4619143a2fb6339d737cf56c9",
+    "automatic_s2": "bb4b55e96873b1fc6157492475e40da24c44256d51cfe48c1f93350a5c390fef",
+    "learned_s0": "249c8d0be42a22a829857063261b9c1fc0188a02b7fdd9e5a6c2666b2c12af67",
+    "learned_s1": "332d3083faa6b74ce5bf0ad254d3f66efaf3c03192791a64561390778690ddb9",
+    "learned_s2": "4bfe2041395b0527848a47f4aeea3278b4e46164921576b2db5d847ce6383f6a",
+    "none_s0": "9324ced31e684e3243dc3e4b10d7c3df28b7692e571b0280925d5d18b53c4a29",
+    "none_s1": "b7aa30cd2b5084397dcbf8150d54260ece23a8069246ae18a160b0a04ea4f53b",
+    "none_s2": "bef2dff95ea2bde5c68ee8a25b13ee0aa71c04a95fcd628308a09e3da3a41051"
+  },
+  "source_commit": "65170a3653846ce79d953911154540f9ea68cc6c",
+  "all_summaries_match": true,
+  "blocked_fraction_zero": true,
+  "common_initial_distances": true
+}

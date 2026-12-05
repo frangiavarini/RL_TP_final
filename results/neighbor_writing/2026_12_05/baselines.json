@@ -1,0 +1,30 @@
+{
+  "random": {
+    "success": 0.375,
+    "steps": 231.39,
+    "revisit_frac": 0.844696215141315,
+    "cells_visited": 22.445,
+    "entries": 231.39,
+    "initial_distance": 19.58,
+    "blocked_fraction": 0.0,
+    "turn_fraction": 0.0,
+    "write_rate": 1.0,
+    "observed_one_rate": 0.844696215141315,
+    "marked_cells": 22.045,
+    "episodes": 200
+  },
+  "unvisited_first": {
+    "success": 0.66,
+    "steps": 144.6,
+    "revisit_frac": 0.5031330383560914,
+    "cells_visited": 32.625,
+    "entries": 144.6,
+    "initial_distance": 19.58,
+    "blocked_fraction": 0.0,
+    "turn_fraction": 0.0,
+    "write_rate": 1.0,
+    "observed_one_rate": 0.5031330383560914,
+    "marked_cells": 31.955,
+    "episodes": 200
+  }
+}
