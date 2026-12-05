@@ -1,6 +1,8 @@
 # Lectura y escritura de memoria en dos entornos
 
 Lote autónomo del 04/12/2026, rama `codex/comparacion-entornos`.
+**Finalizado y auditado:** ver [RESULTADOS.md](RESULTADOS.md). Las 24 corridas y las
+48 evaluaciones terminaron correctamente; la VM se apagó el 04/12 a las 19:59 de Argentina.
 Se apoya en el PR #22 de Fran (`9764d31`) y en el diagnóstico previo integrado en main.
 No modifica sus archivos: extiende `GridMemory` y envuelve el `MarkedMaze` original.
 
@@ -9,8 +11,8 @@ No modifica sus archivos: extiende `GridMemory` y envuelve el `MarkedMaze` origi
 Pasaron **37 tests en Linux en 28,15 s**. Ambas pruebas cortas terminaron; el estimador
 conservador calculó 4.895 segundos para el lote y permitió continuarlo. Se observaron
 los primeros cuatro entrenamientos de grilla avanzando por encima de 250k pasos.
-Esto confirma el arranque, no la finalización: consultar `status.json` y `exit.json`
-antes de informar resultados finales. El chat puede cerrarse sin interrumpir el servicio.
+Ese fue el control de arranque. La finalización se verificó posteriormente con
+`status.json`, `exit.json` y la auditoría de los artefactos descargados; ver RESULTADOS.
 
 ## Pregunta y plan cerrado
 

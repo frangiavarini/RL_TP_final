@@ -1,0 +1,34 @@
+{
+  "grid": {
+    "success": 0.245,
+    "steps": 255.765,
+    "revisit_frac": 0.8346067535663368,
+    "cells_visited": 17.67,
+    "entries": 127.635,
+    "initial_distance": 20.725,
+    "blocked_fraction": 0.5019745929102413,
+    "turn_fraction": 0.0,
+    "write_rate": 0.0,
+    "observed_one_rate": 0.0,
+    "marked_cells": 0.0,
+    "episodes": 200,
+    "success_within_3_steps": 1,
+    "initial_distance_zero": 0
+  },
+  "miniworld": {
+    "success": 0.5,
+    "steps": 202.795,
+    "revisit_frac": 0.34918057663506197,
+    "cells_visited": 14.835,
+    "entries": 25.155,
+    "initial_distance": 7.605,
+    "blocked_fraction": 0.15078928638403988,
+    "turn_fraction": 0.6613482053993818,
+    "write_rate": 0.0,
+    "observed_one_rate": 0.0,
+    "marked_cells": 0.0,
+    "episodes": 200,
+    "success_within_3_steps": 10,
+    "initial_distance_zero": 0
+  }
+}
