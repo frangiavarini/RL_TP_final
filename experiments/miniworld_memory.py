@@ -4,7 +4,7 @@ import gymnasium as gym
 import numpy as np
 from gymnasium import spaces
 
-from marcas import MarkedMaze
+from marcas.env import MarkedMaze
 
 
 class MiniWorldMemory(gym.ObservationWrapper):

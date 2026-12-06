@@ -1,0 +1,7 @@
+left,right,delta_pp_by_seed,delta_pp_mean
+none/normal,current/normal,"[-4.0, -1.5, -1.5]",-2.3333333333333335
+current/normal,neighbors/normal,"[28.000000000000004, 28.999999999999996, 28.000000000000004]",28.333333333333336
+none/normal,neighbors/normal,"[24.0, 27.500000000000004, 26.5]",26.0
+current/normal,current/hidden,"[0.5, 1.0, -0.5]",0.3333333333333333
+neighbors/normal,neighbors/hidden,"[-40.0, -35.5, -38.5]",-38.0
+neighbors/normal,neighbors/hide_neighbors,"[-36.5, -33.0, -40.5]",-36.666666666666664

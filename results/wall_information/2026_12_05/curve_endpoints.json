@@ -1,0 +1,578 @@
+[
+  {
+    "run": "blind_auto_after_s0",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.2243399450555444,
+    "last20": 0.20649999901652336
+  },
+  {
+    "run": "blind_auto_after_s0",
+    "tag": "train/entropy_loss",
+    "first20": -2.0719162702560423,
+    "last20": -2.0501699686050414
+  },
+  {
+    "run": "blind_auto_after_s0",
+    "tag": "train/explained_variance",
+    "first20": 0.44150284230709075,
+    "last20": 0.33283957839012146
+  },
+  {
+    "run": "blind_auto_after_s0",
+    "tag": "train/approx_kl",
+    "first20": 6.71552843414247e-05,
+    "last20": 3.183971275575459e-05
+  },
+  {
+    "run": "blind_auto_after_s1",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.22477038502693175,
+    "last20": 0.18900000005960466
+  },
+  {
+    "run": "blind_auto_after_s1",
+    "tag": "train/entropy_loss",
+    "first20": -2.0775909423828125,
+    "last20": -2.0374846339225767
+  },
+  {
+    "run": "blind_auto_after_s1",
+    "tag": "train/explained_variance",
+    "first20": 0.33291943073272706,
+    "last20": 0.3905324935913086
+  },
+  {
+    "run": "blind_auto_after_s1",
+    "tag": "train/approx_kl",
+    "first20": 3.2112584449350834e-05,
+    "last20": 8.367718255613e-05
+  },
+  {
+    "run": "blind_auto_after_s2",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.23951262831687928,
+    "last20": 0.2774999991059303
+  },
+  {
+    "run": "blind_auto_after_s2",
+    "tag": "train/entropy_loss",
+    "first20": -2.0781773567199706,
+    "last20": -2.048195219039917
+  },
+  {
+    "run": "blind_auto_after_s2",
+    "tag": "train/explained_variance",
+    "first20": 0.3963505059480667,
+    "last20": 0.1783861666917801
+  },
+  {
+    "run": "blind_auto_after_s2",
+    "tag": "train/approx_kl",
+    "first20": 3.2629544148221615e-05,
+    "last20": 2.1948362700641155e-05
+  },
+  {
+    "run": "blind_auto_before_s0",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.21596434209495782,
+    "last20": 0.19000000059604644
+  },
+  {
+    "run": "blind_auto_before_s0",
+    "tag": "train/entropy_loss",
+    "first20": -2.072376072406769,
+    "last20": -2.0552985191345217
+  },
+  {
+    "run": "blind_auto_before_s0",
+    "tag": "train/explained_variance",
+    "first20": 0.31408393681049346,
+    "last20": 0.09546080827713013
+  },
+  {
+    "run": "blind_auto_before_s0",
+    "tag": "train/approx_kl",
+    "first20": 5.9900648193433884e-05,
+    "last20": 3.090475220233202e-05
+  },
+  {
+    "run": "blind_auto_before_s1",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.20454278513789176,
+    "last20": 0.21949999779462814
+  },
+  {
+    "run": "blind_auto_before_s1",
+    "tag": "train/entropy_loss",
+    "first20": -2.0780540704727173,
+    "last20": -2.0346531867980957
+  },
+  {
+    "run": "blind_auto_before_s1",
+    "tag": "train/explained_variance",
+    "first20": 0.29521228969097135,
+    "last20": 0.2748125582933426
+  },
+  {
+    "run": "blind_auto_before_s1",
+    "tag": "train/approx_kl",
+    "first20": 2.8578843921422958e-05,
+    "last20": 3.885516198351979e-05
+  },
+  {
+    "run": "blind_auto_before_s2",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.24039312824606895,
+    "last20": 0.21700000390410423
+  },
+  {
+    "run": "blind_auto_before_s2",
+    "tag": "train/entropy_loss",
+    "first20": -2.0784468173980715,
+    "last20": -2.0640432476997375
+  },
+  {
+    "run": "blind_auto_before_s2",
+    "tag": "train/explained_variance",
+    "first20": 0.25682230591773986,
+    "last20": 0.21319818794727324
+  },
+  {
+    "run": "blind_auto_before_s2",
+    "tag": "train/approx_kl",
+    "first20": 2.6912064640782773e-05,
+    "last20": 2.3692764807492493e-05
+  },
+  {
+    "run": "blind_learned_s0",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.23453005868941545,
+    "last20": 0.1565000019967556
+  },
+  {
+    "run": "blind_learned_s0",
+    "tag": "train/entropy_loss",
+    "first20": -2.0729348063468933,
+    "last20": -1.9922168374061584
+  },
+  {
+    "run": "blind_learned_s0",
+    "tag": "train/explained_variance",
+    "first20": 0.27733765840530394,
+    "last20": -0.21006336510181428
+  },
+  {
+    "run": "blind_learned_s0",
+    "tag": "train/approx_kl",
+    "first20": 5.2406592294573785e-05,
+    "last20": 5.591982917394489e-05
+  },
+  {
+    "run": "blind_learned_s1",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.23031853511929512,
+    "last20": 0.2084999993443489
+  },
+  {
+    "run": "blind_learned_s1",
+    "tag": "train/entropy_loss",
+    "first20": -2.078011083602905,
+    "last20": -2.0475808501243593
+  },
+  {
+    "run": "blind_learned_s1",
+    "tag": "train/explained_variance",
+    "first20": 0.29839723110198973,
+    "last20": 0.15483803451061248
+  },
+  {
+    "run": "blind_learned_s1",
+    "tag": "train/approx_kl",
+    "first20": 2.770965511444956e-05,
+    "last20": 4.580398381222039e-05
+  },
+  {
+    "run": "blind_learned_s2",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.24039312824606895,
+    "last20": 0.21149999946355819
+  },
+  {
+    "run": "blind_learned_s2",
+    "tag": "train/entropy_loss",
+    "first20": -2.078474998474121,
+    "last20": -2.0088144719600676
+  },
+  {
+    "run": "blind_learned_s2",
+    "tag": "train/explained_variance",
+    "first20": 0.27607193887233733,
+    "last20": -0.0024415731430053713
+  },
+  {
+    "run": "blind_learned_s2",
+    "tag": "train/approx_kl",
+    "first20": 2.5334008387289942e-05,
+    "last20": 6.754944624844938e-05
+  },
+  {
+    "run": "blind_none_s0",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.2203259216621518,
+    "last20": 0.21749999672174453
+  },
+  {
+    "run": "blind_none_s0",
+    "tag": "train/entropy_loss",
+    "first20": -2.0778220653533936,
+    "last20": -1.924041175842285
+  },
+  {
+    "run": "blind_none_s0",
+    "tag": "train/explained_variance",
+    "first20": 0.4190216511487961,
+    "last20": 0.22197584211826324
+  },
+  {
+    "run": "blind_none_s0",
+    "tag": "train/approx_kl",
+    "first20": 1.4188859495334327e-05,
+    "last20": 2.3863484966568648e-05
+  },
+  {
+    "run": "blind_none_s1",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.25915267169475553,
+    "last20": 0.20949999913573264
+  },
+  {
+    "run": "blind_none_s1",
+    "tag": "train/entropy_loss",
+    "first20": -2.0786439061164854,
+    "last20": -2.060514783859253
+  },
+  {
+    "run": "blind_none_s1",
+    "tag": "train/explained_variance",
+    "first20": 0.3102605015039444,
+    "last20": 0.2979994833469391
+  },
+  {
+    "run": "blind_none_s1",
+    "tag": "train/approx_kl",
+    "first20": 1.2690931907854974e-05,
+    "last20": 8.516840171068907e-06
+  },
+  {
+    "run": "blind_none_s2",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.2780466951429844,
+    "last20": 0.20100000202655793
+  },
+  {
+    "run": "blind_none_s2",
+    "tag": "train/entropy_loss",
+    "first20": -2.077988624572754,
+    "last20": -2.04149352312088
+  },
+  {
+    "run": "blind_none_s2",
+    "tag": "train/explained_variance",
+    "first20": 0.24924297630786896,
+    "last20": 0.2216965824365616
+  },
+  {
+    "run": "blind_none_s2",
+    "tag": "train/approx_kl",
+    "first20": 1.0678434045985341e-05,
+    "last20": 2.7548993239179252e-05
+  },
+  {
+    "run": "local_auto_after_s0",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.2138869047164917,
+    "last20": 0.22899999544024469
+  },
+  {
+    "run": "local_auto_after_s0",
+    "tag": "train/entropy_loss",
+    "first20": -2.0647457957267763,
+    "last20": -2.016879212856293
+  },
+  {
+    "run": "local_auto_after_s0",
+    "tag": "train/explained_variance",
+    "first20": 0.3769560754299164,
+    "last20": -0.04038448631763458
+  },
+  {
+    "run": "local_auto_after_s0",
+    "tag": "train/approx_kl",
+    "first20": 0.00012559094175230713,
+    "last20": 6.71668240102008e-05
+  },
+  {
+    "run": "local_auto_after_s1",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.1947528287768364,
+    "last20": 0.21300000175833703
+  },
+  {
+    "run": "local_auto_after_s1",
+    "tag": "train/entropy_loss",
+    "first20": -2.068553018569946,
+    "last20": -2.0327276468276976
+  },
+  {
+    "run": "local_auto_after_s1",
+    "tag": "train/explained_variance",
+    "first20": -1.1053795754909514,
+    "last20": 0.07736111879348755
+  },
+  {
+    "run": "local_auto_after_s1",
+    "tag": "train/approx_kl",
+    "first20": 7.280709687620401e-05,
+    "last20": 3.032619133591652e-05
+  },
+  {
+    "run": "local_auto_after_s2",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.2618586704134941,
+    "last20": 0.23550000116229058
+  },
+  {
+    "run": "local_auto_after_s2",
+    "tag": "train/entropy_loss",
+    "first20": -2.075314128398895,
+    "last20": -1.9629956424236297
+  },
+  {
+    "run": "local_auto_after_s2",
+    "tag": "train/explained_variance",
+    "first20": -1.0408834934234619,
+    "last20": -0.17843950390815735
+  },
+  {
+    "run": "local_auto_after_s2",
+    "tag": "train/approx_kl",
+    "first20": 4.4367692316882314e-05,
+    "last20": 6.233647873159498e-05
+  },
+  {
+    "run": "local_auto_before_s0",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.2143853224813938,
+    "last20": 0.24449999779462814
+  },
+  {
+    "run": "local_auto_before_s0",
+    "tag": "train/entropy_loss",
+    "first20": -2.06646671295166,
+    "last20": -2.0076871693134306
+  },
+  {
+    "run": "local_auto_before_s0",
+    "tag": "train/explained_variance",
+    "first20": 0.33178196251392367,
+    "last20": -0.3556018888950348
+  },
+  {
+    "run": "local_auto_before_s0",
+    "tag": "train/approx_kl",
+    "first20": 9.868777706287802e-05,
+    "last20": 3.562798665370792e-05
+  },
+  {
+    "run": "local_auto_before_s1",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.1947528287768364,
+    "last20": 0.2069999985396862
+  },
+  {
+    "run": "local_auto_before_s1",
+    "tag": "train/entropy_loss",
+    "first20": -2.072025549411774,
+    "last20": -2.0149651050567625
+  },
+  {
+    "run": "local_auto_before_s1",
+    "tag": "train/explained_variance",
+    "first20": -1.0955752968788146,
+    "last20": -0.10927168726921081
+  },
+  {
+    "run": "local_auto_before_s1",
+    "tag": "train/approx_kl",
+    "first20": 5.268731038086116e-05,
+    "last20": 4.340980958659202e-05
+  },
+  {
+    "run": "local_auto_before_s2",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.24337489902973175,
+    "last20": 0.22299999818205835
+  },
+  {
+    "run": "local_auto_before_s2",
+    "tag": "train/entropy_loss",
+    "first20": -2.0742570638656614,
+    "last20": -1.9842378914356231
+  },
+  {
+    "run": "local_auto_before_s2",
+    "tag": "train/explained_variance",
+    "first20": -1.0983374089002609,
+    "last20": -0.2992918848991394
+  },
+  {
+    "run": "local_auto_before_s2",
+    "tag": "train/approx_kl",
+    "first20": 4.9540321924723685e-05,
+    "last20": 5.152881203684956e-05
+  },
+  {
+    "run": "local_learned_s0",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.21427759155631065,
+    "last20": 0.21149999946355819
+  },
+  {
+    "run": "local_learned_s0",
+    "tag": "train/entropy_loss",
+    "first20": -2.067303454875946,
+    "last20": -1.705377036333084
+  },
+  {
+    "run": "local_learned_s0",
+    "tag": "train/explained_variance",
+    "first20": 0.29607729613780975,
+    "last20": -0.11932847797870635
+  },
+  {
+    "run": "local_learned_s0",
+    "tag": "train/approx_kl",
+    "first20": 8.42523470055312e-05,
+    "last20": 7.415951113216579e-05
+  },
+  {
+    "run": "local_learned_s1",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.1947528287768364,
+    "last20": 0.2005000002682209
+  },
+  {
+    "run": "local_learned_s1",
+    "tag": "train/entropy_loss",
+    "first20": -2.0711020469665526,
+    "last20": -1.9642354011535645
+  },
+  {
+    "run": "local_learned_s1",
+    "tag": "train/explained_variance",
+    "first20": -1.040844812989235,
+    "last20": -0.1883960485458374
+  },
+  {
+    "run": "local_learned_s1",
+    "tag": "train/approx_kl",
+    "first20": 5.710077821277082e-05,
+    "last20": 0.00010429735702928155
+  },
+  {
+    "run": "local_learned_s2",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.2413722462952137,
+    "last20": 0.23149999976158142
+  },
+  {
+    "run": "local_learned_s2",
+    "tag": "train/entropy_loss",
+    "first20": -2.0736998915672302,
+    "last20": -1.975477111339569
+  },
+  {
+    "run": "local_learned_s2",
+    "tag": "train/explained_variance",
+    "first20": -0.9079771488904953,
+    "last20": -0.22589407861232758
+  },
+  {
+    "run": "local_learned_s2",
+    "tag": "train/approx_kl",
+    "first20": 4.425686493050307e-05,
+    "last20": 6.002764566801488e-05
+  },
+  {
+    "run": "local_none_s0",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.23822779729962348,
+    "last20": 0.20999999940395356
+  },
+  {
+    "run": "local_none_s0",
+    "tag": "train/entropy_loss",
+    "first20": -2.071619617938995,
+    "last20": -2.0208679914474486
+  },
+  {
+    "run": "local_none_s0",
+    "tag": "train/explained_variance",
+    "first20": 0.37869499027729037,
+    "last20": 0.2322225421667099
+  },
+  {
+    "run": "local_none_s0",
+    "tag": "train/approx_kl",
+    "first20": 6.129855464678257e-05,
+    "last20": 4.276380059309304e-05
+  },
+  {
+    "run": "local_none_s1",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.23183318004012107,
+    "last20": 0.26199999898672105
+  },
+  {
+    "run": "local_none_s1",
+    "tag": "train/entropy_loss",
+    "first20": -2.0773842215538023,
+    "last20": -2.0048343658447267
+  },
+  {
+    "run": "local_none_s1",
+    "tag": "train/explained_variance",
+    "first20": -0.26425188183784487,
+    "last20": -0.13628219664096833
+  },
+  {
+    "run": "local_none_s1",
+    "tag": "train/approx_kl",
+    "first20": 2.4584264610894025e-05,
+    "last20": 2.5841195019893347e-05
+  },
+  {
+    "run": "local_none_s2",
+    "tag": "rollout/ep_rew_mean",
+    "first20": 0.23307799696922302,
+    "last20": 0.263000001013279
+  },
+  {
+    "run": "local_none_s2",
+    "tag": "train/entropy_loss",
+    "first20": -2.0768733859062194,
+    "last20": -1.9889335691928864
+  },
+  {
+    "run": "local_none_s2",
+    "tag": "train/explained_variance",
+    "first20": -0.6197724789381027,
+    "last20": -0.007540449500083923
+  },
+  {
+    "run": "local_none_s2",
+    "tag": "train/approx_kl",
+    "first20": 2.8086180100217463e-05,
+    "last20": 3.6346871638670564e-05
+  }
+]

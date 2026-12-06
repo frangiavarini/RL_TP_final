@@ -1,0 +1,422 @@
+[
+  {
+    "env": "grid",
+    "left": "none/normal",
+    "right": "learned/normal",
+    "train_seed": 0,
+    "success_delta_pp": 0.0,
+    "steps_delta": 0.06,
+    "common_successes": 26,
+    "steps_delta_common_success": 16.23076923076923
+  },
+  {
+    "env": "grid",
+    "left": "none/normal",
+    "right": "learned/normal",
+    "train_seed": 1,
+    "success_delta_pp": 1.5,
+    "steps_delta": 0.355,
+    "common_successes": 29,
+    "steps_delta_common_success": 3.310344827586207
+  },
+  {
+    "env": "grid",
+    "left": "none/normal",
+    "right": "learned/normal",
+    "train_seed": 2,
+    "success_delta_pp": 5.5,
+    "steps_delta": -2.4,
+    "common_successes": 36,
+    "steps_delta_common_success": 31.666666666666668
+  },
+  {
+    "env": "grid",
+    "left": "none/normal",
+    "right": "auto_before/normal",
+    "train_seed": 0,
+    "success_delta_pp": -2.0,
+    "steps_delta": 0.78,
+    "common_successes": 31,
+    "steps_delta_common_success": 3.2903225806451615
+  },
+  {
+    "env": "grid",
+    "left": "none/normal",
+    "right": "auto_before/normal",
+    "train_seed": 1,
+    "success_delta_pp": -1.5,
+    "steps_delta": 1.895,
+    "common_successes": 22,
+    "steps_delta_common_success": 5.363636363636363
+  },
+  {
+    "env": "grid",
+    "left": "none/normal",
+    "right": "auto_before/normal",
+    "train_seed": 2,
+    "success_delta_pp": 3.0,
+    "steps_delta": 0.505,
+    "common_successes": 38,
+    "steps_delta_common_success": 24.026315789473685
+  },
+  {
+    "env": "grid",
+    "left": "none/normal",
+    "right": "auto_after/normal",
+    "train_seed": 0,
+    "success_delta_pp": -2.5,
+    "steps_delta": 1.495,
+    "common_successes": 33,
+    "steps_delta_common_success": 2.090909090909091
+  },
+  {
+    "env": "grid",
+    "left": "none/normal",
+    "right": "auto_after/normal",
+    "train_seed": 1,
+    "success_delta_pp": 0.0,
+    "steps_delta": 2.185,
+    "common_successes": 28,
+    "steps_delta_common_success": -1.1785714285714286
+  },
+  {
+    "env": "grid",
+    "left": "none/normal",
+    "right": "auto_after/normal",
+    "train_seed": 2,
+    "success_delta_pp": 3.0,
+    "steps_delta": 1.825,
+    "common_successes": 34,
+    "steps_delta_common_success": 26.470588235294116
+  },
+  {
+    "env": "grid",
+    "left": "learned/normal",
+    "right": "learned/hidden",
+    "train_seed": 0,
+    "success_delta_pp": -1.0,
+    "steps_delta": 1.355,
+    "common_successes": 43,
+    "steps_delta_common_success": 1.9069767441860466
+  },
+  {
+    "env": "grid",
+    "left": "learned/normal",
+    "right": "learned/hidden",
+    "train_seed": 1,
+    "success_delta_pp": 1.0,
+    "steps_delta": 0.48,
+    "common_successes": 37,
+    "steps_delta_common_success": -0.10810810810810811
+  },
+  {
+    "env": "grid",
+    "left": "learned/normal",
+    "right": "learned/hidden",
+    "train_seed": 2,
+    "success_delta_pp": -3.5000000000000004,
+    "steps_delta": -0.165,
+    "common_successes": 47,
+    "steps_delta_common_success": -14.553191489361701
+  },
+  {
+    "env": "grid",
+    "left": "auto_before/normal",
+    "right": "auto_before/hidden",
+    "train_seed": 0,
+    "success_delta_pp": -3.0,
+    "steps_delta": 5.285,
+    "common_successes": 34,
+    "steps_delta_common_success": -2.764705882352941
+  },
+  {
+    "env": "grid",
+    "left": "auto_before/normal",
+    "right": "auto_before/hidden",
+    "train_seed": 1,
+    "success_delta_pp": -1.5,
+    "steps_delta": 6.54,
+    "common_successes": 28,
+    "steps_delta_common_success": 10.75
+  },
+  {
+    "env": "grid",
+    "left": "auto_before/normal",
+    "right": "auto_before/hidden",
+    "train_seed": 2,
+    "success_delta_pp": -1.5,
+    "steps_delta": 0.885,
+    "common_successes": 39,
+    "steps_delta_common_success": -2.1538461538461537
+  },
+  {
+    "env": "grid",
+    "left": "auto_after/normal",
+    "right": "auto_after/hidden",
+    "train_seed": 0,
+    "success_delta_pp": 0.5,
+    "steps_delta": 1.97,
+    "common_successes": 34,
+    "steps_delta_common_success": 17.176470588235293
+  },
+  {
+    "env": "grid",
+    "left": "auto_after/normal",
+    "right": "auto_after/hidden",
+    "train_seed": 1,
+    "success_delta_pp": 0.5,
+    "steps_delta": -1.17,
+    "common_successes": 37,
+    "steps_delta_common_success": -0.5135135135135135
+  },
+  {
+    "env": "grid",
+    "left": "auto_after/normal",
+    "right": "auto_after/hidden",
+    "train_seed": 2,
+    "success_delta_pp": 1.0,
+    "steps_delta": -2.71,
+    "common_successes": 43,
+    "steps_delta_common_success": -6.1395348837209305
+  },
+  {
+    "env": "grid",
+    "left": "auto_after/normal",
+    "right": "auto_before/normal",
+    "train_seed": 0,
+    "success_delta_pp": 0.5,
+    "steps_delta": -0.715,
+    "common_successes": 31,
+    "steps_delta_common_success": 3.7096774193548385
+  },
+  {
+    "env": "grid",
+    "left": "auto_after/normal",
+    "right": "auto_before/normal",
+    "train_seed": 1,
+    "success_delta_pp": -1.5,
+    "steps_delta": -0.29,
+    "common_successes": 25,
+    "steps_delta_common_success": -18.0
+  },
+  {
+    "env": "grid",
+    "left": "auto_after/normal",
+    "right": "auto_before/normal",
+    "train_seed": 2,
+    "success_delta_pp": 0.0,
+    "steps_delta": -1.32,
+    "common_successes": 41,
+    "steps_delta_common_success": -9.414634146341463
+  },
+  {
+    "env": "miniworld",
+    "left": "none/normal",
+    "right": "learned/normal",
+    "train_seed": 0,
+    "success_delta_pp": 0.5,
+    "steps_delta": -1.97,
+    "common_successes": 81,
+    "steps_delta_common_success": 3.7777777777777777
+  },
+  {
+    "env": "miniworld",
+    "left": "none/normal",
+    "right": "learned/normal",
+    "train_seed": 1,
+    "success_delta_pp": 0.5,
+    "steps_delta": 5.45,
+    "common_successes": 99,
+    "steps_delta_common_success": 0.7070707070707071
+  },
+  {
+    "env": "miniworld",
+    "left": "none/normal",
+    "right": "learned/normal",
+    "train_seed": 2,
+    "success_delta_pp": 4.5,
+    "steps_delta": -1.105,
+    "common_successes": 93,
+    "steps_delta_common_success": 12.655913978494624
+  },
+  {
+    "env": "miniworld",
+    "left": "none/normal",
+    "right": "auto_before/normal",
+    "train_seed": 0,
+    "success_delta_pp": 3.5000000000000004,
+    "steps_delta": -8.3,
+    "common_successes": 93,
+    "steps_delta_common_success": -6.537634408602151
+  },
+  {
+    "env": "miniworld",
+    "left": "none/normal",
+    "right": "auto_before/normal",
+    "train_seed": 1,
+    "success_delta_pp": 2.0,
+    "steps_delta": -5.285,
+    "common_successes": 103,
+    "steps_delta_common_success": -22.601941747572816
+  },
+  {
+    "env": "miniworld",
+    "left": "none/normal",
+    "right": "auto_before/normal",
+    "train_seed": 2,
+    "success_delta_pp": 2.5,
+    "steps_delta": 0.395,
+    "common_successes": 98,
+    "steps_delta_common_success": -4.418367346938775
+  },
+  {
+    "env": "miniworld",
+    "left": "none/normal",
+    "right": "auto_after/normal",
+    "train_seed": 0,
+    "success_delta_pp": 2.0,
+    "steps_delta": -5.835,
+    "common_successes": 88,
+    "steps_delta_common_success": 4.738636363636363
+  },
+  {
+    "env": "miniworld",
+    "left": "none/normal",
+    "right": "auto_after/normal",
+    "train_seed": 1,
+    "success_delta_pp": 3.0,
+    "steps_delta": -0.18,
+    "common_successes": 93,
+    "steps_delta_common_success": 2.5376344086021505
+  },
+  {
+    "env": "miniworld",
+    "left": "none/normal",
+    "right": "auto_after/normal",
+    "train_seed": 2,
+    "success_delta_pp": 4.5,
+    "steps_delta": -4.875,
+    "common_successes": 100,
+    "steps_delta_common_success": -4.42
+  },
+  {
+    "env": "miniworld",
+    "left": "learned/normal",
+    "right": "learned/hidden",
+    "train_seed": 0,
+    "success_delta_pp": 0.0,
+    "steps_delta": -0.63,
+    "common_successes": 95,
+    "steps_delta_common_success": -7.905263157894737
+  },
+  {
+    "env": "miniworld",
+    "left": "learned/normal",
+    "right": "learned/hidden",
+    "train_seed": 1,
+    "success_delta_pp": -1.5,
+    "steps_delta": -0.63,
+    "common_successes": 100,
+    "steps_delta_common_success": -5.04
+  },
+  {
+    "env": "miniworld",
+    "left": "learned/normal",
+    "right": "learned/hidden",
+    "train_seed": 2,
+    "success_delta_pp": -16.0,
+    "steps_delta": 21.94,
+    "common_successes": 85,
+    "steps_delta_common_success": 9.564705882352941
+  },
+  {
+    "env": "miniworld",
+    "left": "auto_before/normal",
+    "right": "auto_before/hidden",
+    "train_seed": 0,
+    "success_delta_pp": -13.5,
+    "steps_delta": 27.365,
+    "common_successes": 82,
+    "steps_delta_common_success": 10.621951219512194
+  },
+  {
+    "env": "miniworld",
+    "left": "auto_before/normal",
+    "right": "auto_before/hidden",
+    "train_seed": 1,
+    "success_delta_pp": -14.499999999999998,
+    "steps_delta": 26.32,
+    "common_successes": 85,
+    "steps_delta_common_success": 6.764705882352941
+  },
+  {
+    "env": "miniworld",
+    "left": "auto_before/normal",
+    "right": "auto_before/hidden",
+    "train_seed": 2,
+    "success_delta_pp": -7.000000000000001,
+    "steps_delta": 13.095,
+    "common_successes": 91,
+    "steps_delta_common_success": 9.43956043956044
+  },
+  {
+    "env": "miniworld",
+    "left": "auto_after/normal",
+    "right": "auto_after/hidden",
+    "train_seed": 0,
+    "success_delta_pp": -13.0,
+    "steps_delta": 29.845,
+    "common_successes": 82,
+    "steps_delta_common_success": 12.109756097560975
+  },
+  {
+    "env": "miniworld",
+    "left": "auto_after/normal",
+    "right": "auto_after/hidden",
+    "train_seed": 1,
+    "success_delta_pp": -23.5,
+    "steps_delta": 44.385,
+    "common_successes": 73,
+    "steps_delta_common_success": 15.89041095890411
+  },
+  {
+    "env": "miniworld",
+    "left": "auto_after/normal",
+    "right": "auto_after/hidden",
+    "train_seed": 2,
+    "success_delta_pp": -22.5,
+    "steps_delta": 41.2,
+    "common_successes": 73,
+    "steps_delta_common_success": -0.5342465753424658
+  },
+  {
+    "env": "miniworld",
+    "left": "auto_after/normal",
+    "right": "auto_before/normal",
+    "train_seed": 0,
+    "success_delta_pp": 1.5,
+    "steps_delta": -2.465,
+    "common_successes": 92,
+    "steps_delta_common_success": 8.043478260869565
+  },
+  {
+    "env": "miniworld",
+    "left": "auto_after/normal",
+    "right": "auto_before/normal",
+    "train_seed": 1,
+    "success_delta_pp": -1.0,
+    "steps_delta": -5.105,
+    "common_successes": 98,
+    "steps_delta_common_success": -11.244897959183673
+  },
+  {
+    "env": "miniworld",
+    "left": "auto_after/normal",
+    "right": "auto_before/normal",
+    "train_seed": 2,
+    "success_delta_pp": -2.0,
+    "steps_delta": 5.27,
+    "common_successes": 100,
+    "steps_delta_common_success": 2.12
+  }
+]

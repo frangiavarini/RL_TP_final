@@ -1,0 +1,30 @@
+{
+  "all": {
+    "success": 0.275,
+    "steps": 250.595,
+    "revisit_frac": 0.8327419663044584,
+    "cells_visited": 17.435,
+    "entries": 123.805,
+    "initial_distance": 19.85,
+    "blocked_fraction": 0.5040155097731328,
+    "turn_fraction": 0.0,
+    "write_rate": 0.0,
+    "observed_one_rate": 0.0,
+    "marked_cells": 0.0,
+    "episodes": 200
+  },
+  "legal": {
+    "success": 0.39,
+    "steps": 224.51,
+    "revisit_frac": 0.8513665280027297,
+    "cells_visited": 22.04,
+    "entries": 224.51,
+    "initial_distance": 19.85,
+    "blocked_fraction": 0.0,
+    "turn_fraction": 0.0,
+    "write_rate": 0.0,
+    "observed_one_rate": 0.0,
+    "marked_cells": 0.0,
+    "episodes": 200
+  }
+}
