@@ -1,0 +1,30 @@
+# Grilla 2D sin imagen con orientación (marco egocéntrico, como MiniWorld)
+env_id: MarkedGrid-v0
+total_timesteps: 1_000_000
+n_envs: 16
+checkpoint_every: 250_000
+
+env:
+  num_rows: 3
+  num_cols: 3
+  max_steps: 100
+  egocentric: true       # orientación + avanzar/girar, como MiniWorld
+  n_bits: 1
+  shaping: none          # Φ_goal le daría información sobre dónde está el objetivo
+  shaping_coef: 1.0
+
+ppo:
+  learning_rate: 2.5e-4
+  n_steps: 256
+  batch_size: 1024
+  n_epochs: 4
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+recurrent:
+  lstm_hidden_size: 256
+  n_lstm_layers: 1
