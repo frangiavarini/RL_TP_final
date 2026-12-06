@@ -1,6 +1,6 @@
 # Memoria externa: síntesis para cerrar el TP
 
-Actualización: 5/12/2026. Entrada única para los avances de Tizi posteriores al mail
+Actualización: 6/12/2026. Entrada única para los avances de Tizi posteriores al mail
 de Fran. La rama de integración es **codex/marcas-vecinas**: contiene los lotes
 previos, sin necesidad de integrar una rama por experimento. Los modelos grandes
 están respaldados en GCP; el repo conserva código, protocolo y tablas compactas.
@@ -26,8 +26,21 @@ a 27,2%. Es otro conjunto de evaluación: no mezclar esos porcentajes con los de
 
 **Alcance:** beneficio de memoria automática y evidencia de escritura aprendida útil
 en esta grilla; no explicación causal completa de la diferencia con MiniWorld.
-El 67%/44% fue comunicado por Anita por mail sin código/PR compartido: es un
-antecedente reportado, no una réplica ni una cifra verificada en estos experimentos.
+El PR #24 de Anita ya aporta el código del antecedente 67%/44% y tablas con
+66,7% para escritura aprendida, 43,7% sin memoria y 44,3% al ocultar las marcas
+al agente entrenado con ellas. No incluye los CSV de esas nuevas evaluaciones:
+son resultados reportados, todavía no auditados desde los datos por episodio.
+Su grilla tiene habitaciones abiertas y 100 pasos; la nuestra usa un árbol de
+81 celdas y 300 pasos. No son réplicas del mismo experimento.
+
+**Aclaración para la comparación con MiniWorld:** el PR #24 ya permite leer
+marcas vecinas en ambos entornos. Nuestro control de lectura actual frente a
+vecina demuestra un mecanismo útil en nuestra grilla, pero no identifica la
+causa de la diferencia entre los dos entornos de Anita. El límite de pasos,
+los movimientos y la representación de la observación siguen siendo hipótesis
+que requieren controles separados. Tampoco corresponde afirmar que en MiniWorld
+las marcas nunca ayudan: su tabla reporta 88,7% con marcado automático y 82,0%
+al ocultarlo.
 
 ## La historia experimental que conviene contar
 
@@ -75,7 +88,7 @@ no se presenta como un contenido que necesariamente se haya enseñado en clase.
    conclusiones distingan memoria automática, escritura aprendida y controles.
 4. Cerrar con límites: MiniWorld con poco margen de mejora en el escenario pequeño,
    lectura que puede ser constante o insuficiente, observación parcial, tres semillas
-   y falta de contraste de vecinos equivalente en MiniWorld. Explicar qué está
+   y falta de una ablación controlada actual/vecinos equivalente en MiniWorld. Explicar qué está
    demostrado y qué queda como hipótesis.
 
 Recomendación: el material ya permite empezar y terminar un informe sólido. La
@@ -91,18 +104,19 @@ LSTM nuevos, shaping nuevo, más bits, tamaños o arquitecturas. Son trabajos fu
 - [Movimientos válidos](../experiments/valid_actions/RESULTADOS.md).
 - [Diagnóstico inicial y entropía del bit](../experiments/memory_diagnostics/RESULTADOS.md).
 
-Los PR #22 y #23 son de Fran y conservan su autoría y revisión. El segundo amplía
-el primero. Nuestra rama contiene la base de #22; no modifica los cambios nuevos
-de #23. Una integración razonable es revisar #22 y #23, y luego **un único PR de
-codex/marcas-vecinas a main** para todo este recorrido. Las ramas anteriores son
-antecesoras; no requieren PR adicionales. No se borraron ni se fusionó main aquí.
+Los PR #21 (diagnóstico inicial), #22 y #23 (Fran) ya están integrados en main.
+Esta rama incorpora main actualizado y conserva sus cambios. Falta **un único PR
+de codex/marcas-vecinas a main** para los experimentos posteriores. Las ramas
+anteriores son antecesoras; no requieren PR adicionales ni fueron borradas.
 
-Verificación de PR abiertos: #22 apunta a `main`; #23 apunta a
-`diagnostico-sin-camara`. Después de integrar #22, comprobar/cambiar la base de
-#23 a `main` antes de integrarlo, para que no quede solo en la rama anterior.
+Orden recomendado: integrar este PR y después el #24 de Anita. Esta rama corrige
+el import de `experiments/miniworld_memory.py` para que funcione tanto con main
+actual como con el registro perezoso de entornos de #24. Antes de cerrar el #24,
+revisar su conclusión sobre 100 frente a 300 pasos: es una hipótesis, no una
+causa aislada experimentalmente, y falta compartir los datos de evaluación.
 La tabla de escritura de #23 se regeneró desde su script contra `results/runs`
 y coincide con los valores documentados. Describe MiniWorld histórico, no la
-escritura aprendida de los nuevos lotes de grilla. No se aprobaron ni fusionaron PR.
+escritura aprendida de los nuevos lotes de grilla. El asistente no aprobó ni fusionó PR.
 
 Las ramas ya estaban publicadas en GitHub; eso no implica que los cambios estén
 integrados en main ni que el grupo haya leído los resultados.
@@ -118,4 +132,4 @@ y demuestra una mejora consistente al leer marcas vecinas (56,7% frente a 30,7%)
 Incluye protocolo, resultados por semilla y auditorías. La escritura aprendida
 llegó a 42,5% frente a 34,2% sin marcas y 54,7% automática, con caída a 27,2%
 al impedir escribir. Leer docs/sintesis_memoria_externa.md.
-Continúa #22 y respeta el análisis de Fran en #23».
+Continúa #21 y #22, conserva el análisis de Fran en #23 y prepara la compatibilidad con #24».
