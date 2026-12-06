@@ -105,3 +105,53 @@ def test_truncation():
     for _ in range(5):
         _, _, term, trunc, info = env.step([0, 0])
     assert trunc and not term and info["episode_metrics"]["success"] == 0.0
+
+
+# ---------------------------------------------------------------- modo egocéntrico
+def test_egocentric_spaces():
+    env = make(egocentric=True)
+    obs, _ = env.reset(seed=1)
+    assert env.observation_space.contains(obs)
+    assert env.action_space.nvec.tolist() == [3, 2]
+    assert obs["heading"][env.heading] == 1 and obs["heading"].sum() == 1
+
+
+def test_egocentric_turns_and_forward():
+    env = make(egocentric=True, mark_mode="none")
+    env.reset(seed=3)
+    cell, h = env.agent_cell, env.heading
+    env.step([0, 0])  # girar izquierda: no se mueve, cuesta un paso
+    assert env.agent_cell == cell and env.heading == (h - 1) % 4 and env.step_count == 1
+    env.step([1, 0])
+    env.step([1, 0])
+    assert env.heading == (h + 1) % 4
+    # buscar una orientación libre y avanzar
+    k = free_move(env)
+    while env.heading != k:
+        env.step([1, 0])
+    env.step([2, 0])
+    assert env.agent_cell == (cell[0] + DIRS[k][0], cell[1] + DIRS[k][1])
+
+
+def test_egocentric_marks_vector_is_relative():
+    env = make(egocentric=True, mark_mode="learned")
+    env.reset(seed=5)
+    r, c = env.agent_cell
+    env.marks[:] = 0
+    for k, (dr, dc) in enumerate(DIRS):
+        if env.in_grid((r + dr, c + dc)):
+            env.marks[r + dr, c + dc] = 1
+            for heading in range(4):
+                env.heading = heading
+                vec = env._obs()["marks"]
+                slot = 1 + env.neighbor_dirs().index(k)  # 0 es la celda actual
+                assert vec[2 * slot + 1] == 1
+                # la accesibilidad sigue el mismo orden
+                assert vec[10 + slot - 1] == float(env.accessible((r, c), (r + dr, c + dc)))
+            env.marks[r + dr, c + dc] = 0
+
+
+def test_egocentric_left_of_north_is_west():
+    env = make(egocentric=True)
+    env.heading = 0
+    assert env.neighbor_dirs() == [0, 3, 1, 2]  # adelante N, izq. O, der. E, atrás S

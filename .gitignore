@@ -18,3 +18,9 @@ videos/
 videos_grid/
 videos_noimg/
 results_grid.md
+runs_grid_200/
+runs_grid_ego/
+logs_grid_200/
+logs_grid_ego/
+runs_grid_ego_150/
+logs_grid_ego_150/

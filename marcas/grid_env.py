@@ -21,6 +21,13 @@ Observación (Dict):
     marks: one-hot de la marca en [actual, N, E, S, O] (5 * n_vals) + 4 flags de
            "se puede pasar" hacia N, E, S, O.
 
+egocentric=True (para comparar con MiniWorld): el agente tiene una orientación
+    (N/E/S/O, al azar al inicio) y se mueve como en MiniWorld:
+    movimiento: 0 girar izq., 1 girar der., 2 avanzar (girar también cuesta un paso).
+    La observación agrega "heading" (one-hot de 4) y el vector de marcas pasa a
+    ser egocéntrico: [actual, adelante, izquierda, derecha, atrás] + accesibilidad
+    de [adelante, izquierda, derecha, atrás], igual que MarkedMaze sin imagen.
+
 mark_mode, mark_view, shaping, recompensa y métricas: igual que MarkedMaze
 (ver marcas/env.py). Recompensa base: 1 - 0.2 * pasos / max_steps al llegar.
 """
@@ -52,6 +59,7 @@ class MarkedGrid(gym.Env):
         mark_view: str = "normal",
         random_mark_prob: float = 0.3,
         obs_marks_vector: bool = True,  # se acepta por compatibilidad con configs/base.yaml
+        egocentric: bool = False,
     ):
         assert mark_mode in ("none", "fixed", "learned")
         assert shaping in ("none", "goal", "expl")
@@ -64,12 +72,17 @@ class MarkedGrid(gym.Env):
         self.n_bits, self.n_vals = n_bits, 2 ** n_bits
         self.shaping, self.shaping_coef, self.gamma = shaping, shaping_coef, gamma
         self.random_mark_prob = random_mark_prob
+        self.egocentric = egocentric
+        self.heading = 0
 
-        self.action_space = spaces.MultiDiscrete([4, self.n_vals])
-        self.observation_space = spaces.Dict({
+        self.action_space = spaces.MultiDiscrete([3 if egocentric else 4, self.n_vals])
+        obs = {
             "pos": spaces.Box(0.0, 1.0, (self.grid_rows + self.grid_cols,), dtype=np.float32),
             "marks": spaces.Box(0.0, 1.0, (5 * self.n_vals + 4,), dtype=np.float32),
-        })
+        }
+        if egocentric:
+            obs["heading"] = spaces.Box(0.0, 1.0, (4,), dtype=np.float32)
+        self.observation_space = spaces.Dict(obs)
 
     # ------------------------------------------------------------------ laberinto
     def _gen_maze(self):
@@ -119,6 +132,13 @@ class MarkedGrid(gym.Env):
     def n_open(self, cell) -> int:
         return sum(self.accessible(cell, (cell[0] + dr, cell[1] + dc)) for dr, dc in DIRS)
 
+    def neighbor_dirs(self) -> list[int]:
+        """Índices en DIRS de las 4 vecinas, en el orden del vector de marcas."""
+        if not self.egocentric:
+            return [0, 1, 2, 3]  # N, E, S, O
+        h = self.heading
+        return [h, (h - 1) % 4, (h + 1) % 4, (h + 2) % 4]  # adelante, izq., der., atrás
+
     def current_cell(self):
         return self.agent_cell
 
@@ -137,13 +157,16 @@ class MarkedGrid(gym.Env):
         pos[self.grid_rows + c] = 1.0
         vis = self._visible_marks()
         vec = np.zeros(5 * self.n_vals + 4, dtype=np.float32)
-        cells = [(r, c)] + [(r + dr, c + dc) for dr, dc in DIRS]
+        cells = [(r, c)] + [(r + DIRS[k][0], c + DIRS[k][1]) for k in self.neighbor_dirs()]
         for k, cell in enumerate(cells):
             v = int(vis[cell]) if self.in_grid(cell) else 0
             vec[k * self.n_vals + v] = 1.0
         for k, cell in enumerate(cells[1:]):
             vec[5 * self.n_vals + k] = float(self.accessible((r, c), cell))
-        return {"pos": pos, "marks": vec}
+        o = {"pos": pos, "marks": vec}
+        if self.egocentric:
+            o["heading"] = np.eye(4, dtype=np.float32)[self.heading]
+        return o
 
     def _phi(self) -> float:
         if self.shaping == "goal":
@@ -159,6 +182,7 @@ class MarkedGrid(gym.Env):
         cells = [(r, c) for r in range(self.grid_rows) for c in range(self.grid_cols)]
         i, j = self.np_random.choice(len(cells), size=2, replace=False)
         self.agent_cell, self.goal_cell = cells[i], cells[j]
+        self.heading = int(self.np_random.integers(4)) if self.egocentric else 0
         self.marks = np.zeros((self.grid_rows, self.grid_cols), dtype=np.int8)
         self.random_marks = np.zeros_like(self.marks)
         if self.mark_view == "random":
@@ -184,10 +208,13 @@ class MarkedGrid(gym.Env):
             self.marks[cell_before] = value
             self.n_writes += 1
 
-        dr, dc = DIRS[move]
-        nxt = (cell_before[0] + dr, cell_before[1] + dc)
-        if self.accessible(cell_before, nxt):
-            self.agent_cell = nxt
+        if self.egocentric and move < 2:
+            self.heading = (self.heading + (-1 if move == 0 else 1)) % 4
+        else:
+            dr, dc = DIRS[self.heading if self.egocentric else move]
+            nxt = (cell_before[0] + dr, cell_before[1] + dc)
+            if self.accessible(cell_before, nxt):
+                self.agent_cell = nxt
         self.step_count += 1
         cell = self.agent_cell
 
