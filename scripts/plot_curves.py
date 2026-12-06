@@ -25,6 +25,14 @@ LABELS = {"A0_goal": "A0 sin memoria", "A1_goal": "A1 LSTM", "A2_goal": "A2 marc
           "A3_goal": "A3 marca aprendida", "A3_none": "A3 sin shaping"}
 
 
+def style(exp: str, all_exps) -> tuple[str, str]:
+    """Color y etiqueta. Si todas las corridas usan el mismo shaping (p. ej. la grilla,
+    todas *_none), se colorea solo por agente."""
+    if len({e.split("_", 1)[1] for e in all_exps}) == 1:
+        exp = exp.split("_")[0] + "_goal"
+    return COLORS.get(exp), LABELS.get(exp, exp)
+
+
 def load(run_dir: Path) -> dict:
     files = glob.glob(str(run_dir / "tb" / "**" / "events.out.tfevents.*"), recursive=True)
     ea = EventAccumulator(files[0], size_guidance={"scalars": 0})
@@ -43,6 +51,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", type=Path)
     ap.add_argument("--out", type=Path, default=Path("figs"))
+    ap.add_argument("--prefix", default="", help="prefijo de los nombres de archivo (p. ej. grid_)")
+    ap.add_argument("--random", type=float, default=0.37, help="éxito del agente aleatorio")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
@@ -51,7 +61,8 @@ def main():
         if (d / "tb").exists():
             groups[d.name.rsplit("_s", 1)[0]].append((d.name, load(d)))
 
-    grid = np.linspace(0, 2e6, 200)
+    t_max = max(s[t][0].max() for runs in groups.values() for _, s in runs for t in s if t.startswith("tp/"))
+    grid = np.linspace(0, t_max, 200)
     fig, axes = plt.subplots(2, 2, figsize=(12, 8))
     for ax, (tag, title) in zip(axes.flat, METRICS):
         for exp, runs in groups.items():
@@ -69,17 +80,18 @@ def main():
                 continue
             ys = np.array(ys)
             m, sd = np.nanmean(ys, 0), np.nanstd(ys, 0)
-            c = COLORS.get(exp)
-            ax.plot(grid, m, color=c, label=f"{LABELS.get(exp, exp)} (n={len(ys)})")
+            c, lab = style(exp, groups)
+            ax.plot(grid, m, color=c, label=f"{lab} (n={len(ys)})")
             ax.fill_between(grid, m - sd, m + sd, color=c, alpha=0.15)
         ax.set_title(title)
         ax.set_xlabel("pasos de entrenamiento")
         ax.grid(alpha=0.3)
-    axes[0, 0].axhline(0.37, ls="--", c="k", lw=0.8, label="agente aleatorio (~37 %)")
+    axes[0, 0].axhline(args.random, ls="--", c="k", lw=0.8,
+                       label=f"agente aleatorio (~{100 * args.random:.0f} %)")
     axes[0, 0].legend(fontsize=8)
     fig.suptitle("Curvas de aprendizaje — media ± desvío entre semillas (suavizado 10 rollouts)")
     fig.tight_layout()
-    fig.savefig(args.out / "curvas.png", dpi=130)
+    fig.savefig(args.out / f"{args.prefix}curvas.png", dpi=130)
 
     fig, ax = plt.subplots(figsize=(8, 4.5))
     for exp in ("A3_goal", "A3_none"):
@@ -93,8 +105,8 @@ def main():
     ax.grid(alpha=0.3)
     ax.legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig(args.out / "entropia_bit.png", dpi=130)
-    print(f"Listo: {args.out}/curvas.png, {args.out}/entropia_bit.png")
+    fig.savefig(args.out / f"{args.prefix}entropia_bit.png", dpi=130)
+    print(f"Listo: {args.out}/{args.prefix}curvas.png, {args.out}/{args.prefix}entropia_bit.png")
 
 
 if __name__ == "__main__":
