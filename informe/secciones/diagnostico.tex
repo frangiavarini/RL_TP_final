@@ -1,0 +1,81 @@
+\section{Caso de estudio de diagnóstico: A3 deja de escribir}
+\label{sec:diagnostico}
+% Extensión: ~1 página. Estructura de la consigna de la cátedra.
+% Fuentes: docs/resultados.md (corrida 28/11, commit 5ceac8d), figs/entropia_bit.png,
+% figs/grid_entropia_bit.png (commit cb8a985),
+% experiments/memory_diagnostics/RESULTADOS.md (entropía del bit x3, commit 9a6cd0e).
+
+\paragraph{Síntoma.}
+En MiniWorld con cámara, A3 entrenado sin shaping deja de escribir. Su tasa
+de escritura empieza cerca de 0,45 y cae a casi cero alrededor del millón de
+pasos (figura~\ref{fig:camara-curvas}); en la evaluación final escribe en el
+0,3\,\% de los pasos. La entropía de la cabeza del bit, que empieza en el
+máximo ($\ln 2 \approx 0{,}69$), cae por debajo de 0,05 en las tres semillas
+(figura~\ref{fig:diag-entropia}, izquierda). Aun así, ese A3 es el mejor de
+los agentes con marcas (99\,\% de éxito, tabla~\ref{tab:camara}).
+
+\paragraph{Hipótesis.}
+Consideramos dos explicaciones. (H1) \emph{Colapso de exploración}: PPO deja
+de explorar el bit demasiado pronto y A3 nunca llega a descubrir para qué
+sirven las marcas; con más exploración las aprendería a usar. (H2)
+\emph{Las marcas no sirven en esta tarea}: marcar no mejora el retorno, así
+que el gradiente no empuja hacia ningún uso del bit y la política converge a
+no escribir.
+
+\paragraph{Experimentos discriminantes.}
+Si fuera H1, mantener la exploración del bit debería llevar a un A3 que use
+las marcas y mejore. Si fuera H2, aunque escriba, no debería mejorar ni
+depender de las marcas. Usamos tres experimentos:
+\begin{enumerate}
+  \item \textbf{Test de marcas ocultas} (sección~\ref{sec:causal}). Con
+    shaping, la entropía del bit de A3 no colapsa y escribe en el 25\,\% de
+    los pasos, pero ocultarle las marcas no le cambia el éxito (98\,\% en los
+    dos casos): escribe pero no usa lo que escribe.
+  \item \textbf{Más entropía en el bit} (commit \texttt{9a6cd0e}). Entrenamos
+    A3 con el peso de la entropía del bit multiplicado por 3, dejando igual
+    el del movimiento (una semilla, con shaping, 2M de pasos). Escribe el
+    doble que el control (43 contra 21\,\% de las acciones), pero el éxito
+    queda igual (95\,\%) y en los laberintos que resuelven los dos usa unos
+    19 pasos más.
+  \item \textbf{La misma escritura en una tarea donde la memoria hace falta}
+    (sección~\ref{sec:grilla}). En la grilla 2D, con el mismo PPO, el mismo
+    coeficiente de entropía y también sin shaping, la entropía del bit se
+    queda entre 0,63 y 0,69 durante todo el entrenamiento
+    (figura~\ref{fig:diag-entropia}, derecha), A3 escribe en el 58\,\% de los
+    pasos y, si le ocultamos las marcas, su éxito cae del 67 al 44\,\%.
+\end{enumerate}
+
+\begin{figure}[ht]
+  \centering
+  \begin{subfigure}{0.49\textwidth}
+    \includegraphics[width=\textwidth]{entropia_bit.png}
+    \caption{MiniWorld con cámara (2M pasos).}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.49\textwidth}
+    \includegraphics[width=\textwidth]{grid_entropia_bit.png}
+    \caption{Grilla 2D sin imagen (1M pasos).}
+  \end{subfigure}
+  \caption{Entropía de la cabeza del bit de A3 por semilla. En MiniWorld, sin
+    shaping (\texttt{A3\_none}), colapsa a casi cero; en la grilla, también
+    sin shaping, se mantiene cerca del máximo. Notar que las escalas del eje
+    vertical son distintas.}
+  \label{fig:diag-entropia}
+\end{figure}
+
+\paragraph{Evidencia y solución.}
+Los tres resultados apoyan H2 y descartan H1. Cuando A3 explora el bit (con
+shaping, o con la entropía multiplicada por 3), escribe más pero no mejora
+ni depende de las marcas. Y el mismo algoritmo no colapsa cuando las marcas
+sirven: en la grilla A3 sigue escribiendo y las usa. El colapso no es una
+falla de PPO que haya que corregir, sino la respuesta correcta a una tarea
+en la que A0 ya llega al 95,7\,\%: escribir no aporta nada y la política
+aprende a no hacerlo. La solución no estuvo en el algoritmo sino en la tarea:
+en la grilla, donde la memoria hace falta, A3 aprende a escribir y a usar lo
+que escribe.
+
+\paragraph{Lección.}
+Antes de comparar formas de memoria, mediríamos cuánto logra el agente sin
+memoria: con A0 en el 95,7\,\% no quedaba margen para que las marcas
+ayudaran. Y antes de interpretar la tasa de escritura, haríamos el test de
+marcas ocultas: que un agente escriba no significa que use lo que escribe.

@@ -1,0 +1,275 @@
+\section{Desarrollo}
+\label{sec:desarrollo}
+% Historia cronológica: dead ends, problemas de implementación, hiperparámetros,
+% throughput, decisión sobre el plan B, resultados, ablaciones y análisis de marcas.
+% El orden de las subsecciones está pendiente de confirmar.
+
+\subsection{Implementación del ambiente y protocolo de evaluación}
+\label{sec:implementacion}
+% Fuente: README.md, configs/base.yaml, train.py, evaluate.py, tests/.
+\pendiente{}
+
+\subsection{Throughput y decisión sobre el plan B}
+\label{sec:planb}
+% Fuente: README.md (Estado del trabajo, Números de referencia), scripts/gcp/README.md,
+% docs/resultados.md (tiempos).
+
+Entrenar desde píxeles en MiniWorld es lento porque hay que renderizar la
+escena en cada paso. En una Mac (CPU), el ambiente solo da unos 1760 pasos
+por segundo y el entrenamiento con PPO y 4 ambientes, unos 450: cerca de 3
+horas por corrida de 5M de pasos. Con 4 agentes por 3 semillas, más la
+ablación, no entraba en los tiempos de la entrega, así que lo medimos en
+Google Cloud antes de decidir si pasábamos al plan B (la grilla 2D).
+
+En una VM \texttt{c2d-highcpu-32}, con xvfb para renderizar sin pantalla,
+obtuvimos entre 430 y 500 pasos por segundo por corrida con 4 corridas en
+paralelo (A1, con la LSTM, entre 120 y 160). Eso alcanzaba para entrenar todo
+en unas 8 horas, así que descartamos el plan B y seguimos con MiniWorld.
+Por tiempo, bajamos el presupuesto a 2M de pasos y 8 ambientes por corrida
+(sección~\ref{sec:camara}).
+
+Hubo dos obstáculos con la VM. La política de la organización no nos dejaba
+entrar por SSH, así que todo corrió como \emph{startup script}: la VM
+instala el entorno, entrena, evalúa, sube los resultados a un bucket y se
+apaga sola, y el progreso se lee en la consola serie
+(\texttt{scripts/gcp/}). Además, con Ubuntu 24.04 el agente de Google fallaba al
+configurar SSH, así que usamos Debian 12. La corrida final tardó entre 67 y 85
+minutos por corrida para A0, A2 y A3, y unas 4,6 horas para A1. El costo
+total, con benchmark y evaluación, fue de unos USD~11.
+
+\subsection{MiniWorld con cámara: A0--A3}
+\label{sec:camara}
+% Corridas del 28/11 en GCP (2M pasos, 3 semillas). Fuente: docs/resultados.md,
+% scripts/gcp/train_startup.sh. Figura: figs/curvas.png (scripts/plot_curves.py runs --out figs).
+
+Entrenamos A0--A3 con 3 semillas (0, 1 y 2) y shaping $\Phi_{\text{goal}}$,
+más A3 sin shaping con las mismas semillas para la ablación. Por tiempo,
+cada corrida fue de 2M de pasos con 8 ambientes en paralelo, en lugar de los
+5M y 16 de \texttt{configs/base.yaml}; el cambio es igual para todos los
+agentes (commit \texttt{5ceac8d}). Evaluamos cada modelo en 100 laberintos no
+vistos en entrenamiento, con acciones muestreadas, y todas las métricas usan
+la recompensa original.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \begin{tabular}{lcccc}
+    \toprule
+    Agente & Éxito & Pasos (si llega) & \% revisitadas & Tasa de escritura \\
+    \midrule
+    A0 sin memoria     & $0{,}957 \pm 0{,}009$ & $36{,}9 \pm 3{,}0$ & $0{,}138 \pm 0{,}002$ & --- \\
+    A1 LSTM            & $\mathbf{1{,}000 \pm 0{,}000}$ & $\mathbf{25{,}9 \pm 1{,}3}$ & $\mathbf{0{,}049 \pm 0{,}003}$ & --- \\
+    A2 marca fija      & $0{,}963 \pm 0{,}026$ & $36{,}2 \pm 3{,}6$ & $0{,}114 \pm 0{,}009$ & --- \\
+    A3 marca aprendida & $0{,}977 \pm 0{,}012$ & $36{,}2 \pm 5{,}2$ & $0{,}125 \pm 0{,}022$ & $0{,}252 \pm 0{,}166$ \\
+    A3 sin shaping     & $0{,}990 \pm 0{,}000$ & $28{,}0 \pm 1{,}7$ & $0{,}079 \pm 0{,}004$ & $0{,}003 \pm 0{,}002$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{MiniWorld con cámara (corrida del 28/11): media $\pm$ desvío entre
+    3 semillas en 100 laberintos no vistos.}
+  \label{tab:camara}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{curvas.png}
+  \caption{MiniWorld con cámara: curvas de aprendizaje (media $\pm$ desvío
+    entre 3 semillas). La línea punteada es el agente aleatorio (37\,\%).}
+  \label{fig:camara-curvas}
+\end{figure}
+
+Con 2M de pasos la tarea queda cerca del techo: todos los agentes llegan en
+más del 95\,\% de los laberintos, contra un 37\,\% del agente aleatorio
+(tabla~\ref{tab:camara} y figura~\ref{fig:camara-curvas}). Las diferencias
+están en los pasos y en las revisitas. A1 es el mejor agente: llega siempre,
+en menos pasos (25,9) y casi sin revisitar celdas (4,9\,\%). Las marcas no
+superan a A0: A2 y A3 quedan en 96 y 98\,\% de éxito, con los mismos pasos
+que A0.
+
+\pendiente{Fran: réplica independiente del 26/11}
+
+\subsubsection{Test causal de las marcas}
+\label{sec:causal}
+% Fuente: docs/resultados.md (filas hidden_model y random_model).
+
+Para ver si los agentes usan las marcas, evaluamos A2 y A3 cambiando lo que
+ven: sin marcas (ocultas) o con marcas al azar. Ocultarle las marcas empeora
+a A2: el éxito baja de 96 a 91\,\% y las revisitas suben de 11 a 19\,\%. A
+A3, en cambio, no le cambia el éxito (98\,\% en los dos casos): A3 escribe,
+pero no usa lo que escribe. Con marcas aleatorias empeoran los dos (A2 al
+84\,\% y A3 al 89\,\%).
+
+\subsubsection{Ablación del shaping}
+\label{sec:ablacion}
+% Fuente: docs/resultados.md (filas A3_none). Figura: curvas.png (tasa de escritura).
+
+Entrenamos A3 también sin shaping y lo comparamos con la recompensa
+original. Sin shaping, A3 es mejor: llega en el 99\,\% de los laberintos, en
+menos pasos (28,0 contra 36,2) y con menos revisitas (7,9 contra 12,5\,\%), y
+deja de escribir (tasa de escritura de 0,003). En las curvas de
+entrenamiento (figura~\ref{fig:camara-curvas}), su tasa de escritura cae a
+casi cero alrededor del millón de pasos.
+
+\subsubsection{Análisis de lo que escribe el agente}
+\label{sec:analisis-marcas}
+% Mapas de marcas, tasa de escritura, P(bit=1 | contexto).
+% Fuente: docs/resultados.md (Qué escribe el agente), scripts/analyze_writes.py.
+\pendiente{Fran}
+
+\subsection{Sin imagen: grilla 2D}
+\label{sec:grilla}
+% Fuente: docs/resultados_sin_imagen.md, configs/grid.yaml, marcas/grid_env.py.
+% Figuras: figs/grid_resultados.png (scripts/plot_bars.py), figs/grid_curvas.png (scripts/plot_curves.py).
+
+Con cámara, el agente sin memoria ya resolvía el 95,7\,\% de los laberintos
+(sección~\ref{sec:camara}), así que no quedaba margen para ver si la memoria
+ayuda. Para tener una tarea más difícil sin memoria armamos una grilla 2D sin
+imagen (\texttt{MarkedGrid-v0}, \texttt{marcas/grid\_env.py}). El laberinto
+sale del mismo generador que MiniWorld (DFS sobre $3\times3$ habitaciones de
+$3\times3$ celdas), así que es una grilla de $9\times9$. El agente se mueve de
+a una celda (norte, este, sur u oeste) y observa solo su posición (fila y
+columna en one-hot), la marca de su celda y de las cuatro vecinas, y si hay
+pared hacia cada lado. No ve el objetivo: lo detecta recién al pisarlo. Los
+episodios duran 100 pasos, sin shaping, y entrenamos 1M de pasos por corrida
+con los mismos hiperparámetros de PPO que con cámara
+(\texttt{configs/grid.yaml}). Un agente que camina al azar llega el 31\,\% de
+las veces.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \begin{tabular}{llcccc}
+    \toprule
+    Agente & Marcas & Éxito & Pasos (si llega) & \% revisitadas & Tasa de escritura \\
+    \midrule
+    A0 & ---        & $0{,}437 \pm 0{,}073$ & $46{,}0 \pm 2{,}6$ & $0{,}538 \pm 0{,}073$ & --- \\
+    A1 & ---        & $0{,}610 \pm 0{,}043$ & $40{,}0 \pm 3{,}6$ & $0{,}305 \pm 0{,}032$ & --- \\
+    \midrule
+    A2 & normales   & $\mathbf{0{,}793 \pm 0{,}090}$ & $40{,}6 \pm 1{,}2$ & $0{,}171 \pm 0{,}058$ & --- \\
+    A2 & ocultas    & $0{,}410 \pm 0{,}062$ & $39{,}6 \pm 2{,}8$ & $0{,}589 \pm 0{,}057$ & --- \\
+    A2 & aleatorias & $0{,}250 \pm 0{,}062$ & $42{,}9 \pm 2{,}0$ & $0{,}732 \pm 0{,}044$ & --- \\
+    \midrule
+    A3 & normales   & $\mathbf{0{,}667 \pm 0{,}021}$ & $41{,}7 \pm 4{,}8$ & $0{,}299 \pm 0{,}064$ & $0{,}585 \pm 0{,}028$ \\
+    A3 & ocultas    & $0{,}443 \pm 0{,}176$ & $38{,}2 \pm 5{,}3$ & $0{,}532 \pm 0{,}139$ & $0{,}590 \pm 0{,}051$ \\
+    A3 & aleatorias & $0{,}310 \pm 0{,}078$ & $43{,}3 \pm 6{,}2$ & $0{,}683 \pm 0{,}076$ & $0{,}590 \pm 0{,}028$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Grilla 2D sin imagen: media $\pm$ desvío entre 3 semillas, en 100
+    laberintos no vistos en entrenamiento. ``Marcas'' indica lo que ve el
+    agente en la evaluación: las reales, ninguna (ocultas) o al azar.}
+  \label{tab:grilla}
+\end{table}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{grid_resultados.png}
+  \caption{Grilla 2D: éxito, \% de celdas revisitadas y test causal de las
+    marcas. La línea punteada es el agente aleatorio (31\,\%).}
+  \label{fig:grilla-resultados}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{grid_curvas.png}
+  \caption{Grilla 2D: curvas de aprendizaje (media $\pm$ desvío entre 3
+    semillas).}
+  \label{fig:grilla-curvas}
+\end{figure}
+
+En la grilla, los cuatro agentes superan al azar y los tres con memoria le
+ganan a A0 (tabla~\ref{tab:grilla} y figura~\ref{fig:grilla-resultados}).
+A2 es el mejor (79\,\%) y A3 llega al 67\,\%, por encima de A1 (61\,\%). Acá
+las marcas sí se usan: si se las ocultamos a A2 o a A3, el éxito cae al
+nivel de A0, y con marcas aleatorias cae todavía más. A3 escribe en
+alrededor del 58\,\% de los pasos, vea o no las marcas.
+
+\subsection{Sin imagen: MiniWorld}
+\label{sec:noimg}
+% Fuente: docs/resultados_sin_imagen.md, configs/miniworld_noimg.yaml, scripts/gcp/noimg_startup.sh.
+% Figura: figs/noimg_resultados.png (scripts/plot_bars.py).
+
+Para ver si lo de la grilla se sostiene en el ambiente del TP, sacamos la
+cámara de MiniWorld (\texttt{MarkedMaze-v0} con \texttt{obs\_image: false},
+\texttt{configs/miniworld\_noimg.yaml}). El laberinto y el movimiento son los
+mismos que con imagen: girar $45^\circ$ o avanzar 0,7, con 300 pasos por
+episodio. En lugar de la imagen, el agente observa su celda (fila y columna
+en one-hot), hacia dónde mira (una de cuatro orientaciones) y el vector de
+marcas y paredes en marco egocéntrico (actual, adelante, izquierda, derecha y
+atrás). A diferencia de la grilla, acá el agente tiene orientación y no
+avanza de a una celda. Sin shaping, entrenamos 2M de pasos por corrida en
+GCP (\texttt{scripts/gcp/noimg\_startup.sh}). Al azar se llega el 49\,\% de
+las veces.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{noimg_resultados.png}
+  \caption{MiniWorld sin imagen: éxito, \% de celdas revisitadas y test causal
+    de las marcas (media $\pm$ desvío entre 3 semillas, 100 laberintos no
+    vistos). La línea punteada es el agente aleatorio (49\,\%).}
+  \label{fig:noimg-resultados}
+\end{figure}
+
+Todos los agentes aprenden y llegan entre el 83 y el 89\,\%
+(figura~\ref{fig:noimg-resultados}), pero las marcas casi no cambian nada.
+A0 y A1 quedan en 83 y 84\,\%, A2 en 89\,\% y A3 en 83\,\%. Ocultarle las
+marcas a A3 no cambia su desempeño (82\,\%), y A3 casi deja de escribir
+(tasa de escritura de 0,10). Nuestra primera explicación fue el presupuesto
+de pasos: con 300 pasos el agente tendría margen para recorrer el laberinto
+sin recordar por dónde pasó, mientras que en la grilla, con 100 pasos, no lo
+tiene. Esa hipótesis la ponemos a prueba en la sección~\ref{sec:hipotesis}.
+
+\subsection{¿Por qué las marcas sirven en la grilla y no en MiniWorld?}
+\label{sec:hipotesis}
+% Fuente: rama grilla-hipotesis (configs/grid_200.yaml, grid_ego.yaml, grid_ego_150.yaml,
+% scripts/run_grid_hipotesis.sh); resultados en logs_grid_*/results.md (no versionados).
+
+Pusimos a prueba dos explicaciones con variantes de la grilla
+(\texttt{scripts/run\_grid\_hipotesis.sh}). La primera es el presupuesto de
+pasos: si con más pasos el agente puede llegar sin recordar por dónde pasó,
+en una grilla con más pasos las marcas deberían dejar de ayudar. Para eso
+subimos el límite a 200 pasos (\texttt{grid\_200}), que da aproximadamente
+las mismas celdas recorribles que MiniWorld con 300. La segunda es la
+orientación: con orientación, el agente podría aprender a seguir una pared
+sin memoria, como en MiniWorld, y eso reemplazaría a las marcas. Para eso
+le dimos a la grilla el movimiento de MiniWorld (girar a izquierda o derecha
+y avanzar, con las marcas en marco egocéntrico), con 100 pasos
+(\texttt{grid\_ego}) y con 150 (\texttt{grid\_ego\_150}), que da un margen de
+pasos por celda parecido al de MiniWorld. Corrimos solo A0 y A3, que es la
+comparación que importa: sin memoria contra marcas aprendidas.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \begin{tabular}{lccccc}
+    \toprule
+    & \multicolumn{3}{c}{Éxito} & \multicolumn{2}{c}{\% revisitadas} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-6}
+    Variante & A0 & A3 & A3 ocultas & A0 & A3 \\
+    \midrule
+    Grilla, 100 pasos            & $0{,}437 \pm 0{,}073$ & $0{,}667 \pm 0{,}021$ & $0{,}443 \pm 0{,}176$ & $0{,}538$ & $0{,}299$ \\
+    Grilla, 200 pasos            & $0{,}707 \pm 0{,}097$ & $0{,}910 \pm 0{,}029$ & $0{,}667 \pm 0{,}123$ & $0{,}501$ & $0{,}292$ \\
+    Con orientación, 100 pasos   & $0{,}543 \pm 0{,}019$ & $0{,}660 \pm 0{,}033$ & $0{,}540 \pm 0{,}029$ & $0{,}282$ & $0{,}178$ \\
+    Con orientación, 150 pasos   & $0{,}667 \pm 0{,}026$ & $0{,}793 \pm 0{,}031$ & $0{,}597 \pm 0{,}048$ & $0{,}333$ & $0{,}203$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Variantes de la grilla: media $\pm$ desvío entre 3 semillas en 100
+    laberintos no vistos (para \% revisitadas, solo la media). ``A3 ocultas''
+    es A3 evaluado sin ver las marcas. La primera fila es la de la
+    tabla~\ref{tab:grilla}.}
+  \label{tab:hipotesis}
+\end{table}
+
+Ninguna de las dos explica lo que pasa en MiniWorld
+(tabla~\ref{tab:hipotesis}). Con 200 pasos los dos agentes mejoran, pero A3
+le sigue ganando a A0 por unos 20 puntos (91 contra 71\,\%). Con orientación,
+A0 mejora respecto de la grilla original (de 44 a 54\,\%), pero A3 sigue
+ganando tanto con 100 pasos (66\,\%) como con 150 (79 contra 67\,\%). En las
+tres variantes, si le ocultamos las marcas a A3, su éxito cae al nivel de A0
+o por debajo: sigue usando lo que escribe. La razón por la que las marcas no
+ayudan en MiniWorld sin imagen queda abierta.
+
+\subsection{Diagnóstico de memoria}
+\label{sec:memory-diagnostics}
+% Piloto 3x3/4x4, controles de lectura, entrenamientos largos de entropía del bit.
+% Fuente: experiments/memory_diagnostics/RESULTADOS.md, results/memory_diagnostics/,
+% docs/diagnostico_sin_camara.md.
+\pendiente{}
