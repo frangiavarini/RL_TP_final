@@ -114,6 +114,17 @@ el import de `experiments/miniworld_memory.py` para que funcione tanto con main
 actual como con el registro perezoso de entornos de #24. Antes de cerrar el #24,
 revisar su conclusión sobre 100 frente a 300 pasos: es una hipótesis, no una
 causa aislada experimentalmente, y falta compartir los datos de evaluación.
+
+Verificación de integración del 6/12: main se incorporó sin conflictos. Una
+fusión de prueba con el commit `b0e9a59` del #24 también quedó sin conflictos,
+sin fusionar ese PR ni cambiar la rama de Anita. Pasaron 48 tests locales de
+esta rama y 76 en la combinación con #24; incluyen grillas, memoria, máscaras
+y bootstrap real de PPO/LSTM ante truncamiento. Se excluyeron los tests que
+instancian MiniWorld/OpenGL en Windows; no es una validación del render 3D.
+En la combinación también se verificaron los imports de `train`, `evaluate`
+y `experiments.miniworld_memory`. Las validaciones Linux de los entrenamientos
+siguen documentadas en cada lote.
+
 La tabla de escritura de #23 se regeneró desde su script contra `results/runs`
 y coincide con los valores documentados. Describe MiniWorld histórico, no la
 escritura aprendida de los nuevos lotes de grilla. El asistente no aprobó ni fusionó PR.
