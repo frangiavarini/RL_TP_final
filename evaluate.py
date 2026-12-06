@@ -44,7 +44,7 @@ def draw_map(env, path: Path, title: str):
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle
 
-    from marcas.env import MARK_COLORS
+    from marcas.colors import MARK_COLORS
 
     R, C = env.grid_rows, env.grid_cols
     fig, ax = plt.subplots(figsize=(4.2, 4.2))
@@ -109,7 +109,7 @@ def main():
     out = args.run_dir / "eval" / tag
     (out / "maps").mkdir(parents=True, exist_ok=True)
 
-    env = gym.make("MarkedMaze-v0", **kw)
+    env = gym.make(meta.get("env_id", "MarkedMaze-v0"), **kw)
     u = env.unwrapped
     episodes, steps_rows = [], []
     for ep in range(args.episodes):
@@ -118,7 +118,7 @@ def main():
         d0 = int(u.goal_dist[info["cell"]])
         t = 0
         while True:
-            cell = u.pos_to_cell(u.agent.pos)
+            cell = u.current_cell()
             ctx = dict(n_open=u.n_open(cell), already_visited=None, already_marked=int(u.marks[cell]))
             if meta["recurrent"]:
                 action, lstm_state = model.predict(obs, state=lstm_state, episode_start=start,

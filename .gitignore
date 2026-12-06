@@ -9,3 +9,12 @@ vm_checkpoints/
 # Réplica del 26/11: tabla y evaluaciones por corrida (sin modelos)
 !results/results.md
 !results/runs/
+# Experimentos sin imagen (modelos, logs y videos pesados)
+runs_grid/
+runs_noimg/
+logs_grid/
+logs_noimg/
+videos/
+videos_grid/
+videos_noimg/
+results_grid.md

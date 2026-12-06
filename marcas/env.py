@@ -43,11 +43,7 @@ from pyglet.gl import (GL_QUADS, GL_TEXTURE_2D, glBegin, glColor3f, glDisable,
 
 from miniworld.envs.maze import Maze, default_params
 
-MARK_COLORS = {
-    1: (1.0, 0.85, 0.0),   # amarillo
-    2: (0.0, 0.8, 1.0),    # celeste
-    3: (1.0, 0.0, 1.0),    # magenta
-}
+from marcas.colors import MARK_COLORS  # noqa: E402
 # Direcciones en la grilla (drow, dcol): +x = +col, +z = +row.
 CARDINALS = [(0, 1), (1, 0), (0, -1), (-1, 0)]  # +x, +z, -x, -z
 
@@ -67,6 +63,7 @@ class MarkedMaze(Maze):
         mark_view: str = "normal",
         random_mark_prob: float = 0.3,
         mark_size: float = 0.6,
+        obs_image: bool = True,
         **kwargs,
     ):
         assert mark_mode in ("none", "fixed", "learned")
@@ -82,6 +79,9 @@ class MarkedMaze(Maze):
         self.mark_view = mark_view
         self.random_mark_prob = random_mark_prob
         self.mark_size = mark_size
+        self.obs_image = obs_image
+        if not obs_image:
+            self.obs_marks_vector = True  # sin imagen, el vector es lo único que ve de las marcas
         self._connected: set[tuple[int, int]] = set()
 
         room_size = kwargs.get("room_size", 3)
@@ -95,9 +95,12 @@ class MarkedMaze(Maze):
                       max_episode_steps=max_steps, **kwargs)
 
         self.action_space = spaces.MultiDiscrete([3, self.n_vals])
-        img_space = self.observation_space
-        obs = {"image": img_space}
-        if obs_marks_vector:
+        if obs_image:
+            obs = {"image": self.observation_space}
+        else:
+            obs = {"pos": spaces.Box(0.0, 1.0, (self.grid_rows + self.grid_cols,), dtype=np.float32),
+                   "heading": spaces.Box(0.0, 1.0, (4,), dtype=np.float32)}
+        if self.obs_marks_vector:
             obs["marks"] = spaces.Box(0.0, 1.0, (5 * self.n_vals + 4,),
                                       dtype=np.float32)
         self.observation_space = spaces.Dict(obs)
@@ -127,6 +130,9 @@ class MarkedMaze(Maze):
             return r * self.room_size + c
 
         return axis(z, self.num_rows), axis(x, self.num_cols)
+
+    def current_cell(self) -> tuple[int, int]:
+        return self.pos_to_cell(self.agent.pos)
 
     def cell_center(self, cell) -> tuple[float, float]:
         row, col = cell
@@ -207,16 +213,30 @@ class MarkedMaze(Maze):
         return vec
 
     def _obs(self, img):
-        o = {"image": img}
+        if self.obs_image:
+            o = {"image": img}
+        else:
+            r, c = self.current_cell()
+            pos = np.zeros(self.grid_rows + self.grid_cols, dtype=np.float32)
+            pos[r] = 1.0
+            pos[self.grid_rows + c] = 1.0
+            heading = np.zeros(4, dtype=np.float32)
+            heading[self.heading_index()] = 1.0
+            o = {"pos": pos, "heading": heading}
         if self.obs_marks_vector:
             o["marks"] = self._marks_vector()
         return o
 
-    # ------------------------------------------------------------------ render
     def render_obs(self, frame_buffer=None):
+        # Sin imagen no se renderiza en cada paso (es lo que hace lento a MiniWorld);
+        # los videos piden un frame_buffer explícito y sí se renderizan.
         if getattr(self, "_skip_render", False):
             return None
+        if not self.obs_image and frame_buffer is None:
+            return None
         return super().render_obs(frame_buffer)
+
+    # ------------------------------------------------------------------ render
 
     def _render_world(self, frame_buffer, render_agent):
         vis = self._visible_marks() if hasattr(self, "marks") else None

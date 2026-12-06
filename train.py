@@ -71,10 +71,10 @@ def env_kwargs(cfg: dict, agent: str, **extra) -> dict:
     return kw
 
 
-def make_env_fn(kwargs: dict, seed: int):
+def make_env_fn(kwargs: dict, seed: int, env_id: str = "MarkedMaze-v0"):
     def _init():
         import marcas  # noqa: F401  (necesario con start_method=spawn)
-        env = gym.make("MarkedMaze-v0", **kwargs)
+        env = gym.make(env_id, **kwargs)
         env.reset(seed=seed)
         return env
     return _init
@@ -82,7 +82,8 @@ def make_env_fn(kwargs: dict, seed: int):
 
 def make_vec_env(cfg, agent, seed, n_envs):
     kw = env_kwargs(cfg, agent)
-    fns = [make_env_fn(kw, seed * 1000 + i) for i in range(n_envs)]
+    env_id = cfg.get("env_id", "MarkedMaze-v0")
+    fns = [make_env_fn(kw, seed * 1000 + i, env_id) for i in range(n_envs)]
     venv = SubprocVecEnv(fns, start_method="spawn") if n_envs > 1 else DummyVecEnv(fns)
     return VecMonitor(venv)
 
@@ -148,6 +149,7 @@ def main():
     meta = dict(agent=args.agent, agent_desc=agent["desc"], seed=args.seed,
                 recurrent=agent["recurrent"], commit=git_commit(),
                 argv=sys.argv, started=time.strftime("%Y-%m-%d %H:%M:%S"),
+                env_id=cfg.get("env_id", "MarkedMaze-v0"),
                 env_kwargs=env_kwargs(cfg, args.agent), config=cfg)
     yaml.safe_dump(meta, open(run_dir / "run.yaml", "w"), sort_keys=False, allow_unicode=True)
 

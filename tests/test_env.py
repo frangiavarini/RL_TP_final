@@ -119,3 +119,23 @@ def test_metrics_present_at_end():
             break
     m = info["episode_metrics"]
     assert set(m) >= {"success", "steps", "revisit_frac", "write_rate"}
+
+
+def test_no_image_obs():
+    e = make(obs_image=False, mark_mode="learned")
+    o, _ = e.reset(seed=0)
+    assert set(o) == {"pos", "heading", "marks"}
+    assert e.observation_space.contains(o)
+    assert o["pos"].sum() == 2 and o["heading"].sum() == 1
+    r, c = e.current_cell()
+    assert o["pos"][r] == 1 and o["pos"][e.grid_rows + c] == 1
+    assert e.render_obs() is None                      # no renderiza por paso
+    assert e.render_obs(e.vis_fb).ndim == 3            # pero sí a pedido (videos)
+
+
+def test_no_image_marks_vector_still_works():
+    e = make(obs_image=False, mark_mode="learned")
+    e.reset(seed=0)
+    o, *_ = e.step([0, 1])                             # gira y escribe en la celda actual
+    assert o["marks"][1] == 1                          # celda actual marcada
+    assert e.observation_space.contains(o)
