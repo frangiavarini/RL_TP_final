@@ -15,7 +15,16 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.ticker import FuncFormatter, PercentFormatter
 from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
+
+# Letra grande para que se lea en el informe; el título general va en el caption de LaTeX.
+plt.rcParams.update({
+    "font.size": 17, "font.weight": "bold",
+    "axes.titlesize": 21, "axes.titleweight": "bold", "axes.labelweight": "bold",
+    "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 1.5,
+    "xtick.labelsize": 16, "ytick.labelsize": 16, "lines.linewidth": 2.5,
+})
 
 METRICS = [("tp/success", "Tasa de éxito"), ("tp/revisit_frac", "% celdas revisitadas"),
            ("tp/steps_success", "Pasos (episodios exitosos)"), ("tp/write_rate", "Tasa de escritura")]
@@ -63,7 +72,7 @@ def main():
 
     t_max = max(s[t][0].max() for runs in groups.values() for _, s in runs for t in s if t.startswith("tp/"))
     grid = np.linspace(0, t_max, 200)
-    fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+    fig, axes = plt.subplots(2, 2, figsize=(14, 10.5))
     for ax, (tag, title) in zip(axes.flat, METRICS):
         for exp, runs in groups.items():
             if tag == "tp/write_rate" and not exp.startswith(("A2", "A3")):
@@ -84,28 +93,34 @@ def main():
             ax.plot(grid, m, color=c, label=f"{lab} (n={len(ys)})")
             ax.fill_between(grid, m - sd, m + sd, color=c, alpha=0.15)
         ax.set_title(title)
+        if tag in ("tp/success", "tp/revisit_frac", "tp/write_rate"):
+            ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=0))
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v / 1e6:g}M" if v else "0"))
         ax.set_xlabel("pasos de entrenamiento")
         ax.grid(alpha=0.3)
-    axes[0, 0].axhline(args.random, ls="--", c="k", lw=0.8,
-                       label=f"agente aleatorio (~{100 * args.random:.0f} %)")
-    axes[0, 0].legend(fontsize=8)
-    fig.suptitle("Curvas de aprendizaje — media ± desvío entre semillas (suavizado 10 rollouts)")
-    fig.tight_layout()
-    fig.savefig(args.out / f"{args.prefix}curvas.png", dpi=130)
+    axes[0, 0].axhline(args.random, ls="--", c="k", lw=1.8,
+                       label=f"azar (~{100 * args.random:.0f} %)")
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False, fontsize=17)
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    fig.savefig(args.out / f"{args.prefix}curvas.png", dpi=200)
 
-    fig, ax = plt.subplots(figsize=(8, 4.5))
+    fig, ax = plt.subplots(figsize=(9, 6.5))
     for exp in ("A3_goal", "A3_none"):
         for i, (name, s) in enumerate(groups.get(exp, [])):
             if "tp/entropy_bit" in s:
                 x, y = s["tp/entropy_bit"]
-                ax.plot(x, y, color=COLORS[exp], alpha=0.5 + 0.2 * i, label=name)
-    ax.axhline(np.log(2), ls="--", c="k", lw=0.8, label="máximo (ln 2)")
-    ax.set_title("Entropía de la cabeza del bit (A3)")
+                ax.plot(x, y, color=COLORS[exp], alpha=0.5 + 0.2 * i, lw=2,
+                        label=f"{LABELS[exp]}" if i == 0 else None)
+    ax.axhline(np.log(2), ls="--", c="k", lw=1.8, label="máximo (ln 2)")
+    ax.set_title("Entropía del bit (A3)")
     ax.set_xlabel("pasos de entrenamiento")
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v / 1e6:g}M" if v else "0"))
+    ax.set_ylim(0, 0.75)
     ax.grid(alpha=0.3)
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=16, loc="lower left")
     fig.tight_layout()
-    fig.savefig(args.out / f"{args.prefix}entropia_bit.png", dpi=130)
+    fig.savefig(args.out / f"{args.prefix}entropia_bit.png", dpi=200)
     print(f"Listo: {args.out}/{args.prefix}curvas.png, {args.out}/{args.prefix}entropia_bit.png")
 
 
