@@ -1,0 +1,34 @@
+# MiniWorld (MazeS3Fast con marcas) SIN imagen: el agente conoce su celda y hacia
+# dónde mira, más el vector de marcas/paredes egocéntrico; el objetivo solo se
+# detecta al llegar. Mismo movimiento que el TP (girar 45° / avanzar 0,7) y mismos
+# hiperparámetros de PPO. Sin render por paso, así que es mucho más rápido.
+env_id: MarkedMaze-v0
+total_timesteps: 2_000_000
+n_envs: 8                # igual que las corridas con imagen del 28/11
+checkpoint_every: 500_000
+
+env:
+  num_rows: 3
+  num_cols: 3
+  max_steps: 300
+  n_bits: 1
+  obs_image: false
+  obs_marks_vector: true
+  shaping: none          # Φ_goal le daría información sobre dónde está el objetivo
+  shaping_coef: 1.0
+
+ppo:
+  learning_rate: 2.5e-4
+  n_steps: 256
+  batch_size: 1024
+  n_epochs: 4
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+recurrent:
+  lstm_hidden_size: 256
+  n_lstm_layers: 1
