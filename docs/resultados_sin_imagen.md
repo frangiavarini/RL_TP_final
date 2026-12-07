@@ -63,3 +63,28 @@ PYTHONPATH=. python scripts/summarize.py runs_grid
 PYTHONPATH=. python scripts/plot_bars.py runs_grid --out figs/grid_resultados.png --random 0.31
 PYTHONPATH=. python scripts/plot_curves.py runs_grid --prefix grid_ --random 0.31
 ```
+
+## Variantes de la grilla
+
+Entrenamos A0 y A3 con tres semillas por variante y un millón de pasos
+por modelo. Evaluamos en 100 laberintos de prueba por modelo y volvimos a
+evaluar A3 con las marcas ocultas. El éxito se muestra como media ± desvío
+entre semillas. En revisitas se muestra la media.
+
+| Variante | Éxito A0 | Éxito A3 | Éxito A3 con marcas ocultas | Revisitas A0 | Revisitas A3 |
+|---|---:|---:|---:|---:|---:|
+| Grilla, 100 pasos | 43,7 ± 7,3 % | 66,7 ± 2,1 % | 44,3 ± 17,6 % | 53,8 % | 29,9 % |
+| Grilla, 200 pasos | 70,7 ± 9,7 % | 91,0 ± 2,9 % | 66,7 ± 12,3 % | 50,1 % | 29,2 % |
+| Egocéntrica, 100 pasos | 54,3 ± 1,9 % | 66,0 ± 3,3 % | 54,0 ± 2,9 % | 28,2 % | 17,8 % |
+| Egocéntrica, 150 pasos | 66,7 ± 2,6 % | 79,3 ± 3,1 % | 59,7 ± 4,8 % | 33,3 % | 20,3 % |
+
+A3 mantuvo su ventaja con el horizonte mayor y en las dos variantes
+egocéntricas. Estas últimas cambian la orientación, los movimientos y el
+marco de lectura de las marcas en conjunto. Los resultados describen
+el efecto dentro de la grilla.
+
+El script de corridas acepta los tres nombres de configuración:
+
+```bash
+EXPS="grid_200 grid_ego grid_ego_150" bash scripts/run_grid_hipotesis.sh
+```

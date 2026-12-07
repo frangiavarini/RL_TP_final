@@ -4,16 +4,13 @@ Estudiamos cuándo un agente puede mejorar su navegación usando marcas
 que persisten en el laberinto. Comparamos PPO sin memoria, RecurrentPPO
 con LSTM, PPO con marcado automático y PPO con escritura aprendida.
 
-El código fuente del informe está en [informe/](informe/). La versión
-final del informe se incorpora al cierre de la entrega.
-
 ## Experimentos y resultados
 
 | Experimento | Código y configuración | Evidencia |
 |---|---|---|
 | MiniWorld con cámara, comparación de agentes y ablación de *shaping* | [Ambiente](marcas/env.py), [configuración base](configs/base.yaml), [corrida en GCP](scripts/gcp/train_startup.sh) | [Resultados y réplica](docs/resultados.md), [evaluaciones de la réplica](results/runs/), [curvas](figs/curvas.png) |
 | Grilla 9×9 y MiniWorld sin cámara | [Ambiente de grilla](marcas/grid_env.py), [configuración de grilla](configs/grid.yaml), [configuración de MiniWorld](configs/miniworld_noimg.yaml) | [Protocolo y tablas](docs/resultados_sin_imagen.md), [grilla](figs/grid_resultados.png), [MiniWorld](figs/noimg_resultados.png) |
-| Variantes del horizonte y movimiento egocéntrico en grilla | [Script](scripts/run_grid_hipotesis.sh), [200 pasos](configs/grid_200.yaml), [egocéntrica de 100 pasos](configs/grid_ego.yaml), [egocéntrica de 150 pasos](configs/grid_ego_150.yaml) | [Tabla y discusión](informe/secciones/desarrollo.tex#L220) |
+| Variantes del horizonte y movimiento egocéntrico en grilla | [Script](scripts/run_grid_hipotesis.sh), [200 pasos](configs/grid_200.yaml), [egocéntrica de 100 pasos](configs/grid_ego.yaml), [egocéntrica de 150 pasos](configs/grid_ego_150.yaml) | [Resultados de las variantes](docs/resultados_sin_imagen.md#variantes-de-la-grilla) |
 | Diagnóstico de escritura y lectura de marcas | [Diagnóstico de memoria](experiments/memory_diagnostics/), [traza de lectura](experiments/miniworld_memory.py), [análisis por contexto](scripts/analyze_writes.py) | [Resultados del diagnóstico](experiments/memory_diagnostics/RESULTADOS.md), [análisis de escritura](docs/resultados.md), [traza y comparación](docs/diagnostico_sin_camara.md) |
 | Controles de lectura de marcas vecinas | [Lectura de marcas](experiments/neighbor_marks/), [escritura aprendida](experiments/neighbor_writing/) | [Resultados de lectura](experiments/neighbor_marks/RESULTADOS.md), [resultados de escritura](experiments/neighbor_writing/RESULTADOS.md) |
 
