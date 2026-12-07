@@ -1,5 +1,7 @@
 # TP Final RL — Memoria externa escrita en el ambiente
 
+**[Empezar por la guía de entrega](ENTREGA.md)** para ver el informe, el código y la evidencia de cada experimento.
+
 Agente con cámara frontal en un laberinto 3D (MiniWorld `MazeS3Fast`) que, además de moverse,
 escribe marcas en el piso. Comparamos cuatro agentes: sin memoria (A0), LSTM (A1),
 marca fija (A2) y marca aprendida (A3). Consigna y alcance: [docs/consigna_tp_final.pdf](docs/consigna_tp_final.pdf).

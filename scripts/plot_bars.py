@@ -27,45 +27,103 @@ def stat(runs: Path, agent: str, view: str, key: str):
     return (np.mean(xs), np.std(xs)) if xs else (np.nan, 0)
 
 
+def reported_stats(path):
+    """Carga las medias y desvíos publicados cuando faltan los archivos por semilla."""
+    results = {}
+    environment = None
+    views = {"—": "normal", "normales": "normal", "ocultas": "hidden",
+             "aleatorias": "random"}
+    for line in path.read_text().splitlines():
+        if line.startswith("## Grilla 2D"):
+            environment = "grid"
+        elif line.startswith("## MiniWorld"):
+            environment = "noimg"
+        if environment is None or not line.startswith("| A"):
+            continue
+        agent, view, success, _, revisits, _ = (
+            field.strip().strip("*") for field in line.strip("|").split("|")
+        )
+        for metric, value in (("success", success), ("revisit_frac", revisits)):
+            results[environment, agent, views[view], metric] = tuple(
+                float(number) for number in value.split("±")
+            )
+    return results
+
+
+def panel(ax, title):
+    ax.set_title(title, fontweight="bold", pad=10)
+    ax.set_ylim(0, 1.12)
+    ax.set_yticks(np.linspace(0, 1, 6), labels=[f"{x:.0%}" for x in np.linspace(0, 1, 6)])
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", alpha=0.22)
+    ax.spines[["top", "right"]].set_visible(False)
+    for tick in ax.get_xticklabels() + ax.get_yticklabels():
+        tick.set_fontweight("bold")
+
+
+def label(ax, x, mean, spread):
+    percentage = f"{100 * mean:.1f}".replace(".", ",")
+    ax.text(x, mean + spread + 0.028, f"{percentage}%",
+            ha="center", fontsize=14, fontweight="bold")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("runs", type=Path)
+    ap.add_argument("runs", type=Path, nargs="?")
+    ap.add_argument("--report", type=Path, help="Tabla publicada de resultados sin imagen")
+    ap.add_argument("--environment", choices=("grid", "noimg"))
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--random", type=float, default=None)
     args = ap.parse_args()
+    if args.report and args.environment and args.runs is None:
+        reported = reported_stats(args.report)
 
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
-    for ax, key, title in [(axes[0], "success", "Tasa de éxito"), (axes[1], "revisit_frac", "% celdas revisitadas")]:
-        for i, (a, lab, c) in enumerate(AG):
-            m, s = stat(args.runs, a, "normal", key)
-            ax.bar(i, m, yerr=s, color=c, capsize=4)
-            ax.text(i, m + s + 0.015, f"{100 * m:.0f} %", ha="center", fontsize=10)
-        ax.set_xticks(range(len(AG)), [lab for _, lab, _ in AG], fontsize=9)
-        ax.set_title(title)
-        ax.set_ylim(0, 1)
-        ax.grid(axis="y", alpha=0.3)
-    if args.random is not None:
-        axes[0].axhline(args.random, ls="--", c="k", lw=0.8)
-        axes[0].text(3.45, args.random + 0.01, "azar", ha="right", fontsize=8)
+        def estimate(agent, view, key):
+            return reported[args.environment, agent, view, key]
 
-    ax = axes[2]
-    w = 0.26
-    for j, (v, vlab, alpha) in enumerate(VIEWS):
-        for i, (a, _, c) in enumerate(AG[2:]):
-            m, s = stat(args.runs, a, v, "success")
-            ax.bar(i + (j - 1) * w, m, w, yerr=s, color=c, alpha=alpha, capsize=3,
-                   label=vlab if i == 0 else None, edgecolor="k", lw=0.5)
-            ax.text(i + (j - 1) * w, m + s + 0.015, f"{100 * m:.0f}", ha="center", fontsize=9)
-    ax.set_xticks([0, 1], ["A2 marca fija", "A3 marca aprendida"])
-    ax.set_title("Test causal: éxito según lo que ve de las marcas")
-    ax.set_ylim(0, 1)
-    ax.grid(axis="y", alpha=0.3)
-    ax.legend(fontsize=8, loc="upper right")
-    if args.random is not None:
-        ax.axhline(args.random, ls="--", c="k", lw=0.8)
-    fig.suptitle(f"Resultados en 100 laberintos no vistos — media ± desvío entre semillas ({args.runs})")
-    fig.tight_layout()
-    fig.savefig(args.out, dpi=130)
+    elif args.runs and args.report is None and args.environment is None:
+
+        def estimate(agent, view, key):
+            return stat(args.runs, agent, view, key)
+
+    else:
+        ap.error("Indicá el directorio de corridas o --report con --environment.")
+
+    with plt.rc_context({"font.size": 13, "axes.titlesize": 15}):
+        fig = plt.figure(figsize=(9, 6.4), layout="constrained")
+        grid = fig.add_gridspec(2, 2, height_ratios=[1, 1.1])
+        success = fig.add_subplot(grid[0, 0])
+        revisits = fig.add_subplot(grid[0, 1])
+        ablation = fig.add_subplot(grid[1, :])
+        for ax, key, title in [(success, "success", "Éxito"),
+                               (revisits, "revisit_frac", "Revisitas")]:
+            for i, (agent, _, color) in enumerate(AG):
+                m, s = estimate(agent, "normal", key)
+                ax.bar(i, m, yerr=s, color=color, capsize=4, width=0.66)
+                label(ax, i, m, s)
+            ax.set_xticks(range(len(AG)), [agent for agent, _, _ in AG])
+            panel(ax, title)
+        if args.random is not None:
+            success.axhline(args.random, ls="--", c="#252525", lw=1.1)
+            ablation.axhline(args.random, ls="--", c="#252525", lw=1.1)
+
+        width = 0.22
+        patterns = ("", "//", "..")
+        for j, (view, name, opacity) in enumerate(VIEWS):
+            for i, (agent, _, color) in enumerate(AG[2:]):
+                m, s = estimate(agent, view, "success")
+                x = i + (j - 1) * width
+                ablation.bar(x, m, width, yerr=s, color=color, alpha=opacity,
+                             capsize=3, edgecolor="#252525", hatch=patterns[j],
+                             label=name.capitalize() if i == 0 else None)
+                label(ablation, x, m, s)
+        ablation.set_xticks([0, 1], ["A2 · Marcado automático", "A3 · Escritura aprendida"])
+        panel(ablation, "Éxito al cambiar las marcas que lee el agente")
+        ablation.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15),
+                        ncols=3, frameon=False, prop={"size": 11, "weight": "bold"})
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(args.out, dpi=240)
+        plt.close(fig)
     print(f"Listo: {args.out}")
 
 
